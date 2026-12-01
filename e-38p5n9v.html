@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Danimarka Gezimiz">
+<title>Sevgili Karıcığım · Danimarka Gezimiz ✨</title>
+<style>
+  :root {
+    --bg: #fdfaf7;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --line: #e7e2dc;
+    --rose: #9f1239;
+    --rose-soft: #fff1f2;
+    --rose-bd: #fb7185;
+    --gold-bg: #fffbeb;
+    --gold-bd: #d97706;
+    --purple-bg: #faf5ff;
+    --purple-bd: #9333ea;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 0 56px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #4c0519 0%, #881337 100%);
+    color: #fff;
+    padding: 10px 12px 9px 12px;
+    box-shadow: 0 2px 12px rgba(76, 5, 25, 0.22);
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .brand { font-weight: 800; font-size: 15.5px; letter-spacing: -0.2px; }
+  .clock { font-size: 12px; color: #fecdd3; font-variant-numeric: tabular-nums; }
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .nav a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 7px 2px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nav a:active { background: rgba(255,255,255,0.3); }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 13px; }
+
+  .love-hero {
+    background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+    border: 1px solid #fecdd3;
+    border-radius: 16px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+  .love-title { font-size: 18px; font-weight: 800; color: #881337; margin: 0 0 6px 0; }
+  .love-text { font-size: 14.2px; color: #475569; margin: 0; }
+
+  .banner {
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--gold-bd);
+    background: var(--gold-bg);
+    font-size: 14px;
+  }
+
+  .section { scroll-margin-top: 96px; margin-top: 16px; }
+  .day-head {
+    background: #1e293b;
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+  }
+  .day-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+  .day-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 3px rgba(30,41,59,0.05);
+  }
+  .card.highlight { border-left: 4px solid var(--rose-bd); background: #fffcfd; }
+  .card.surprise { border-left: 4px solid var(--purple-bd); background: var(--purple-bg); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .time { font-weight: 800; font-size: 14.5px; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: #6b21a8;
+    background: #f3e8ff;
+    border: 1px solid #d8b4fe;
+    padding: 2px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9f1239;
+    background: #ffe4e6;
+    padding: 2px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .title { font-size: 15.8px; font-weight: 700; margin: 2px 0 4px 0; color: #0f172a; }
+  .desc { font-size: 14px; color: var(--muted); margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid #d6d3d1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .btn-rose { background: #881337; color: #fff; border-color: #881337; }
+  .footer-note {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #881337;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">✨ Danimarka Gezimiz · 2–5 Aralık</div>
+    <div class="clock" id="cphClock">Kopenhag: TR −2 sa</div>
+  </div>
+  <nav class="nav">
+    <a href="#gun1">Çarş 2</a>
+    <a href="#gun2">Perş 3</a>
+    <a href="#gun3">Cuma 4</a>
+    <a href="#gun4">Cmt 5</a>
+    <a href="#bilgi">Notlar</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div class="love-hero">
+    <div class="love-title">Sevgili Karıcığım, minik kış masalımız hazır! ❤️</div>
+    <p class="love-text">Sen hiç saatlere ya da trenlere takılma, bütün akışı ben takip edeceğim. Arada sana özel <strong>iki tane de sürpriz</strong> sakladım — sadece anın, ışıkların ve güzel yemeklerin tadını çıkaralım! 🎄✨</p>
+  </div>
+
+  <div class="banner">
+    <strong>🏨 Otelimiz:</strong> ibis Styles Copenhagen Ørestad (Metroya 100 m)<br>
+    <strong>✈️ Uçuş:</strong> 2 Ara 10:15 iniş · 5 Ara 11:30 dönüş · <strong>Hava:</strong> 3–5°C (sıcacık giyinelim!)
+    <div class="actions">
+      <a class="btn btn-rose" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
+    </div>
+  </div>
+
+  <!-- GÜN 1 -->
+  <section class="section" id="gun1">
+    <div class="day-head">
+      <div class="day-title">2 Aralık Çarşamba — Noel Işıklarıyla Başlangıç 🎄</div>
+      <div class="day-sub">Havalimanı · Kısa Mola · Sürpriz · Tivoli</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="time">10:15 – 14:15</span><span class="tag">Yerleşme</span></div>
+      <div class="title">✈️ Kopenhag'a Varış &amp; Kısa Hazırlık</div>
+      <p class="desc">Otele valizlerimizi bırakıp biraz nefesleniyoruz, ardından hazır bekleyen blenderı alıp otele bırakıyoruz.</p>
+    </div>
+
+    <div class="card surprise">
+      <div class="card-top"><span class="time">15:00 – 16:00</span><span class="badge">✨ Sürpriz #1</span></div>
+      <div class="title">✨ Gün Batımı Sürprizi</div>
+      <p class="desc">Tivoli'ye geçmeden önce sana özel, gün batımında 1 saatlik çok keyifli bir sürpriz! 🤫</p>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-top"><span class="time">16:30 – 20:30</span><span class="tag">Masal Gibi</span></div>
+      <div class="title">🎡 Tivoli Gardens Noel Işıkları &amp; Akşam Yemeği</div>
+      <p class="desc">Işıl ışıl Noel pazarı, göl kenarı şovları, sıcacık atmosfer ve hemen yanındaki <strong>Tivoli Food Hall</strong>'da harika bir akşam yemeği!</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tivoli+Gardens+Copenhagen">📍 Tivoli Harita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 2 -->
+  <section class="section" id="gun2">
+    <div class="day-head">
+      <div class="day-title">3 Aralık Perşembe — Masal Şatoları &amp; Deniz Kıyısı 🏰</div>
+      <div class="day-sub">Kuzey Zelanda · Hillerød · Helsingør · Humlebæk</div>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-top"><span class="time">10:15 – 13:45</span><span class="tag">Canlı Konser</span></div>
+      <div class="title">🏰 Frederiksborg Sarayı &amp; 400 Yıllık Canlı Org</div>
+      <p class="desc">Gölün üstünde duran masalsı Rönesans sarayı, <em>Icy Christmas</em> kış sergisi ve <strong>13:30'da 400 yıllık tarihî orgla canlı dinleti</strong>.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Frederiksborg+Castle+Hillerod">📍 Saray Harita</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="time">14:35 – 16:00</span><span class="tag">Liman &amp; Lezzet</span></div>
+      <div class="title">🏰 Helsingør &amp; Hamlet'in Şatosu (Kronborg)</div>
+      <p class="desc">Boğaz kıyısında tarihî liman kasabası ve Kronborg Şatosu. Hemen yanındaki sıcak tersane pazarı <strong>Værftets Madmarked</strong>'da keyifli yemek molası!</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kronborg+Castle+Helsingor">📍 Kronborg Harita</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="time">16:35 – 19:30</span><span class="tag">Sanat &amp; Kahve</span></div>
+      <div class="title">🎨 Louisiana Modern Sanat Müzesi</div>
+      <p class="desc">Akşam ışıklandırılmış heykel bahçesi ve deniz manzarasına karşı sıcacık kahve-tatlı molasıyla günü huzurla kapatıyoruz.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Louisiana+Museum+of+Modern+Art+Humlebaek">📍 Louisiana Harita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 3 -->
+  <section class="section" id="gun3">
+    <div class="day-head">
+      <div class="day-title">4 Aralık Cuma — Vikingler · Sürpriz · Tango Gecesi 💃</div>
+      <div class="day-sub">Roskilde Fiyordu · Sürpriz · Julemilonga</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="time">10:30 – 14:15</span><span class="tag">Fiyort</span></div>
+      <div class="title">🛶 Roskilde Katedrali &amp; Viking Gemi Müzesi</div>
+      <p class="desc">UNESCO listesindeki tarihî katedral, fiyort kıyısında 1.000 yıllık gerçek Viking gemileri ve su kenarında sıcacık <strong>Café Knarr</strong> molası.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Viking+Ship+Museum+Roskilde">📍 Viking Müzesi</a>
+      </div>
+    </div>
+
+    <div class="card surprise">
+      <div class="card-top"><span class="time">16:00 – 17:30</span><span class="badge">✨ Sürpriz #2</span></div>
+      <div class="title">✨ Akşamüstü Sıcacık Sürpriz</div>
+      <p class="desc">Aralık soğuğunda içimizi ısıtacak, Kopenhag'a özel çok güzel bir sürpriz deneyim! 🤫</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="time">17:45 – 19:15</span><span class="tag">Hazırlık</span></div>
+      <div class="title">✨ Dinlenme &amp; Şık Giyinme Vakti</div>
+      <p class="desc">Otelde soluklanıp akşamki özel dans gecemiz için hazırlanıyoruz.</p>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-top"><span class="time">20:00 – 22:45</span><span class="tag">Final Gecesi</span></div>
+      <div class="title">💃 Noel Milongası — Julemilonga</div>
+      <p class="desc">Tarihî kubbeli <strong>Dansekapellet</strong> salonunda sıcak Noel şarabı (<em>gløgg</em>) ve <em>æbleskiver</em> eşliğinde unutulmaz bir tango gecesi! 🥂</p>
+      <div class="actions">
+        <a class="btn btn-rose" href="https://www.google.com/maps/search/?api=1&query=Dansekapellet+Bispebjerg+Torv+1+Copenhagen">📍 Salon Harita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 4 -->
+  <section class="section" id="gun4">
+    <div class="day-head">
+      <div class="day-title">5 Aralık Cumartesi — Eve Dönüş ✈️</div>
+      <div class="day-sub">Güzel anılarla İstanbul'a dönüş</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="time">07:00 – 11:30</span><span class="tag">Uçuş</span></div>
+      <div class="title">✈️ Havalimanına Geçiş &amp; 11:30 Uçuşu</div>
+      <p class="desc">Metroyla rahatça Terminal 3'e geçip 11:30 uçağımızla eve dönüyoruz.</p>
+    </div>
+  </section>
+
+  <!-- NOTLAR -->
+  <section class="section" id="bilgi">
+    <div class="day-head">
+      <div class="day-title">🎒 Minik Çanta Hatırlatması</div>
+      <div class="day-sub">Sıcacık ve rahat olalım</div>
+    </div>
+    <div class="card">
+      <p class="desc">Pasaport · Sıcak mont, atkı, bere, eldiven, rahat yürüyüş ayakkabısı · <strong>Tango ayakkabın ve dans kıyafetin</strong> 💃</p>
+    </div>
+  </section>
+
+  <div class="footer-note">İyi ki varsın, harika bir kaçamak olsun sevgilim! ❤️</div>
+</div>
+
+<script>
+(function(){
+  try {
+    function upd(){
+      var d = new Date();
+      var s = d.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Copenhagen', hour: '2-digit', minute: '2-digit' });
+      var el = document.getElementById('cphClock');
+      if (el) el.textContent = 'Kopenhag: ' + s;
+    }
+    upd(); setInterval(upd, 30000);
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
