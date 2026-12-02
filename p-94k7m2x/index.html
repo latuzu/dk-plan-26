@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Danimarka Plan">
+<title>Danimarka Rehberi (2–5 Ara)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --blue-bg: #eff6ff;
+    --blue-bd: #2563eb;
+    --green-bg: #f0fdf4;
+    --green-bd: #16a34a;
+    --pink-bg: #fdf2f8;
+    --pink-bd: #db2777;
+    --amber-bg: #fffbeb;
+    --amber-bd: #d97706;
+    --food-bg: #fff7ed;
+    --food-bd: #ea580c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 0 56px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 10px 10px 8px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+  .brand { font-weight: 800; font-size: 15.5px; letter-spacing: -0.2px; }
+  .clock { font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .nav a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #f8fafc;
+    background: rgba(255,255,255,0.13);
+    border-radius: 8px;
+    padding: 7px 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .nav a.nav-food { background: rgba(234, 88, 12, 0.45); }
+  .nav a:active { background: rgba(255,255,255,0.28); }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 12px; }
+
+  .banner {
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    border-left: 4px solid;
+    font-size: 14px;
+  }
+  .b-blue { background: var(--blue-bg); border-color: var(--blue-bd); }
+  .b-green { background: var(--green-bg); border-color: var(--green-bd); }
+  .b-amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+
+  .section { scroll-margin-top: 96px; margin-top: 16px; }
+  .day-head {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+  }
+  .day-head.food-head { background: #9a3412; }
+  .day-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+  .day-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+  .day-head.food-head .day-sub { color: #ffedd5; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card.done { opacity: 0.55; background: #f1f5f9; }
+  .card.highlight { border-left: 4px solid var(--pink-bd); background: #fffbfd; }
+  .card.food { border-left: 4px solid var(--food-bd); background: var(--food-bg); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .time-wrap { display: flex; align-items: center; gap: 7px; }
+  .chk { width: 20px; height: 20px; accent-color: #16a34a; margin: 0; flex-shrink: 0; }
+  .time { font-weight: 800; font-size: 14.5px; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .dur {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .price {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .price.food-p { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+  .title { font-size: 15.5px; font-weight: 700; margin: 2px 0 4px 0; }
+  .desc { font-size: 13.8px; color: var(--muted); margin: 0; }
+  .food-list { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.5px; color: #334155; }
+  .food-list li { margin-bottom: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .btn-pink { background: #be185d; color: #fff; border-color: #be185d; }
+  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
+  .kv { width: 100%; border-collapse: collapse; font-size: 13.8px; margin-top: 4px; }
+  .kv td { padding: 6px 2px; border-bottom: 1px solid var(--line); }
+  .kv td:last-child { text-align: right; font-weight: 700; }
+  .kv tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">🇩🇰 Danimarka · 2–5 Aralık</div>
+    <div class="clock" id="cphClock">Kopenhag: TR −2 sa</div>
+  </div>
+  <nav class="nav">
+    <a href="#gun1">Çarş 2</a>
+    <a href="#gun2">Perş 3</a>
+    <a href="#gun3">Cuma 4</a>
+    <a href="#gun4">Cmt 5</a>
+    <a href="#yemek" class="nav-food">🍽️ Yemek</a>
+    <a href="#bilgi">Bütçe</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div class="banner b-blue">
+    <strong>🎫 Bilet (Makineden kartla, SMS yok):</strong><br>
+    • <strong>Çarş:</strong> <code>City Pass Small 24h</code> — <strong>100 DKK/kişi</strong><br>
+    • <strong>Perş 09:00:</strong> <code>City Pass Large 48h</code> — <strong>320 DKK/kişi</strong> <em>(Cmt 09:00'a kadar tüm tren + metro + 6A + havalimanı!)</em>
+  </div>
+
+  <div class="banner b-green">
+    <strong>✅ Proshop Blender HAZIR (2.999 DKK):</strong><br>
+    Bådehavnsgade 2B (8A otobüsü 15 dk) · Son: 7 Ara 19:00<br>
+    Pasaport + <strong>Gmail'deki Proshop QR maili</strong> ile self-servis terminalden kartla ödeyip al.
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Proshop+Badehavnsgade+2B+Copenhagen">📍 Proshop Harita</a>
+      <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
+    </div>
+  </div>
+
+  <div class="banner b-amber">
+    <strong>⚠️ 2 Aralık 10:30 (12:30 TR):</strong> Önemli başvuru hatırlatması! &nbsp;|&nbsp; <strong>CPH ATM:</strong> Cuma Tango için <strong>250 DKK nakit</strong> çek.
+  </div>
+
+  <!-- GÜN 1 -->
+  <section class="section" id="gun1">
+    <div class="day-head">
+      <div class="day-title">2 Aralık Çarşamba — Blender · GoBoat · Tivoli</div>
+      <div class="day-sub">Bilet: City Pass Small 24h (100 DKK/kişi · CPH makinesinden)</div>
+    </div>
+
+    <div class="card" data-id="c1">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">10:15–11:50</span><span class="dur">~1,5 sa</span></div>
+        <span class="price">100 DKK/kişi</span>
+      </div>
+      <div class="title">✈️ CPH İniş → Bilet &amp; Nakit → Otel</div>
+      <p class="desc">CPH Terminal 3 makineden <strong>Small 24h</strong> al (<code>Language → English</code>) + ATM'den <strong>250 DKK nakit</strong> çek. M2 (Vanløse) → Christianshavn → M1 (Vestamager) → <strong>Bella Center</strong> (100 m otel).</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="c2">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">11:50–12:30</span><span class="dur">40 dk</span></div>
+        <span class="price free">0 DKK</span>
+      </div>
+      <div class="title">🏨 Otele Valiz Bırak &amp; Soluklan</div>
+      <p class="desc">ibis Styles Copenhagen Ørestad (Ørestads Boulevard 47).</p>
+    </div>
+
+    <div class="card" data-id="c3">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">12:35–14:05</span><span class="dur">1,5 sa</span></div>
+        <span class="price">2.999 DKK</span>
+      </div>
+      <div class="title">🛒 Proshop'tan Hazır Blenderı Al → Otele Bırak</div>
+      <p class="desc">Otel önünden <strong>8A otobüsü</strong> (15 dk) → Bådehavnsgade 2B. Pasaport + Gmail'deki Proshop QR kodu ile terminalden kartla öde, 8A ile otele bırak.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Proshop+Badehavnsgade+2B+Copenhagen&travelmode=transit">🚌 8A Rota</a>
+      </div>
+    </div>
+
+    <div class="card highlight" data-id="c4">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">15:00–16:00</span><span class="dur">1 saat</span></div>
+        <span class="price">649 DKK (tekne)</span>
+      </div>
+      <div class="title">🚤 Sürpriz #1: GoBoat Pod (Kendin Sür + Şarap)</div>
+      <p class="desc"><strong>14:30'da otelden çık!</strong> M1 ile 2 durak (4 dk) → <strong>Islands Brygge 10</strong> (15 dk önce iskelede ol). Yolda <strong>Netto / Meny</strong>'den 1 şişe şarap + peynir/kraker al (~130 DKK) — teknede şahane piknik! 15:40 gün batımı.</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="https://booking.goboat.dk/booking?shopId=5852d4ef20ff17366fcb6cf3&lang=en">🎟️ GoBoat Rezervasyon</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=GoBoat+Islands+Brygge+10+Copenhagen">📍 İskele</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Netto+Islands+Brygge+Copenhagen">🛒 Market</a>
+      </div>
+    </div>
+
+    <div class="card highlight" data-id="c5">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">16:30–20:30</span><span class="dur">4 saat</span></div>
+        <span class="price">210 DKK/kişi</span>
+      </div>
+      <div class="title">🎡 Tivoli Gardens Noel Işıkları + Uygun Akşam Yemeği</div>
+      <p class="desc">Vesterbrogade 3 (11:00–22:00). Akşam yemeği için parkın dibindeki <strong>Tivoli Food Hall</strong>'a geç (çıkış damgasıyla geri girebilirsin, 21:00–22:00 açık): <strong>Gasoline Grill</strong> burger (100–110 DKK) veya <strong>Hallernes Smørrebrød</strong> (78–120 DKK).</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tivoli+Gardens+Copenhagen">📍 Tivoli</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Tivoli+Food+Hall+Copenhagen">🍽️ Food Hall</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 2 -->
+  <section class="section" id="gun2">
+    <div class="day-head">
+      <div class="day-title">3 Aralık Perşembe — Kuzey Zelanda</div>
+      <div class="day-sub">Bilet: City Pass Large 48h (320 DKK/kişi · 09:00'da Bella Center'dan)</div>
+    </div>
+
+    <div class="card" data-id="p1">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">08:55–10:15</span><span class="dur">1 sa 20 dk</span></div>
+        <span class="price">320 DKK/kişi</span>
+      </div>
+      <div class="title">🚆 Large 48h Al → Hillerød'e Git</div>
+      <p class="desc">Bella Center makineden <strong>City Pass Large (48h)</strong> al (Cmt 09:00'a kadar geçerli!). M1 → Nørreport → <strong>A hattı S-treni</strong> → Hillerød.</p>
+    </div>
+
+    <div class="card highlight" data-id="p2">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">10:15–13:45</span><span class="dur">3,5 saat</span></div>
+        <span class="price">125 DKK/kişi</span>
+      </div>
+      <div class="title">🏰 Frederiksborg Sarayı + 🎹 13:30 Canlı Org</div>
+      <p class="desc">10:00–15:00 açık. <em>Icy Christmas</em> sergisi + <strong>13:30 canlı 400 yıllık Compenius org dinletisi</strong>. Atıştırmalık istersen bahçedeki <strong>Café Havehuset</strong> (12:00–16:00 açık) veya <strong>Big Mamma</strong>.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Frederiksborg+Castle+Hillerod">📍 Saray</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Havehuset+Hillerod">☕ Havehuset</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="p3">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">14:35–16:00</span><span class="dur">1,5 saat</span></div>
+        <span class="price">135 DKK (ops.)</span>
+      </div>
+      <div class="title">🏰 Kronborg Şatosu + 🍽️ Værftets Madmarked (Helsingør)</div>
+      <p class="desc">14:00'te <strong>930R Lokalbanen</strong> (25 dk) → Helsingør. Şato 16:00 kapanır. <strong>Yemek taktiği:</strong> Şatonun hemen yanındaki <strong>Værftets Madmarked</strong> (Perş 11:00–20:00 açık, sıcak tersane hangarı, 95–150 DKK) günün en iyi F/P yemeği!</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kronborg+Castle+Helsingor">📍 Kronborg</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Vaerftets+Madmarked+Helsingor">🍽️ Madmarked</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="p4">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">16:35–19:30</span><span class="dur">3 saat</span></div>
+        <span class="price">145 DKK (ops.)</span>
+      </div>
+      <div class="title">🎨 Louisiana Modern Sanat Müzesi (Humlebæk)</div>
+      <p class="desc">16:15 sahil treni (10 dk) → Humlebæk. <strong>22:00'ye kadar açık!</strong> Akşam yemeği pahalı (250–350 DKK); Helsingør'da yemek yiyip burada <strong>deniz manzaralı kahve + tatlı (~90 DKK)</strong> yapmak en akıllıca seçenek.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Louisiana+Museum+of+Modern+Art+Humlebaek">📍 Louisiana</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 3 -->
+  <section class="section" id="gun3">
+    <div class="day-head">
+      <div class="day-title">4 Aralık Cuma — Roskilde · CopenHot · Tek Tango</div>
+      <div class="day-sub">Ulaşım: 0 DKK (48h Large geçerli!)</div>
+    </div>
+
+    <div class="card" data-id="f1">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">10:30–11:45</span><span class="dur">1 sa 15 dk</span></div>
+        <span class="price">80 DKK (ops.)</span>
+      </div>
+      <div class="title">⛪ Roskilde Katedrali (UNESCO)</div>
+      <p class="desc">09:30 çıkış → M1 (København H) → Bölgesel tren (20 dk) → Roskilde. 10:00–16:00 açık. Yaya caddesi <strong>Algade</strong>'de fırın/kahve molası harika.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Roskilde+Cathedral">📍 Katedral</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="f2">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">12:00–14:15</span><span class="dur">2 sa 15 dk</span></div>
+        <span class="price">120 DKK (ops.)</span>
+      </div>
+      <div class="title">🛶 Viking Gemi Müzesi &amp; 🍽️ Café Knarr</div>
+      <p class="desc">10:00–16:00 açık. Limandaki <strong>Café Knarr</strong> kışın her gün açık (mutfak 15:00 kapanır, müze biletsiz de girilir, ~100–155 DKK) → 14:30 trenle Kopenhag'a dön.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Viking+Ship+Museum+Roskilde">📍 Viking Müzesi</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Knarr+Roskilde">🍽️ Café Knarr</a>
+      </div>
+    </div>
+
+    <div class="card highlight" data-id="f3">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">16:00–17:30</span><span class="dur">1,5 saat</span></div>
+        <span class="price">~350 DKK (ops.)</span>
+      </div>
+      <div class="title">♨️ Sürpriz #2 (Opsiyonel): CopenHot Jakuzi &amp; Sauna</div>
+      <p class="desc">Refshaleøen'de 3°C havada deniz kenarında <strong>40°C odun ateşli açık hava jakuzisi + sauna + soğuk dalış</strong> (<em>HotDays</em>, mayo gerek!). İstemezsen otelde dinlen.</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="https://www.copenhot.com/">🎟️ CopenHot Site</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=CopenHot+Refshaleoen+Copenhagen">📍 Harita</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="f4">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">17:45–19:15</span><span class="dur">1,5 saat</span></div>
+        <span class="price free">0 DKK</span>
+      </div>
+      <div class="title">🧳 Otelde Valiz &amp; Blender Paketleme + Hızlı Yemek</div>
+      <p class="desc">Blenderı + valizleri yerleştir (max 20 kg), dans kıyafetlerini giy. Hızlı yemek için 1 metro durağı <strong>Field's Food Lounge</strong> (90–140 DKK) veya 6A üstündeki <strong>Nørrebro</strong> (Poulette / Nørrebrogade 75–125 DKK).</p>
+    </div>
+
+    <div class="card highlight" data-id="f5">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">20:00–22:45</span><span class="dur">2 sa 45 dk</span></div>
+        <span class="price">100 DKK nakit</span>
+      </div>
+      <div class="title">💃 Tek Tango: Julemilonga (Dansekapellet)</div>
+      <p class="desc"><strong>Kuppelsalen i Dansekapellet</strong> (Bispebjerg Torv 1). 19:20'de çık, M1 + <strong>6A otobüsü</strong> kapıda! <strong>Sınırsız gløgg &amp; æbleskiver</strong> girişe dahil. 22:45 çıkış → 23:25 otel.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&travelmode=transit">🚌 6A Rota</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜN 4 -->
+  <section class="section" id="gun4">
+    <div class="day-head">
+      <div class="day-title">5 Aralık Cumartesi — Erken Dönüş</div>
+      <div class="day-sub">Ulaşım: 0 DKK (Large 48h 09:00'a kadar geçerli!)</div>
+    </div>
+    <div class="card" data-id="s1">
+      <div class="card-top">
+        <div class="time-wrap"><input type="checkbox" class="chk"><span class="time">07:00–07:45</span><span class="dur">45 dk</span></div>
+        <span class="price free">0 DKK</span>
+      </div>
+      <div class="title">✈️ Otel → CPH Terminal 3 → 11:30 Uçuşu</div>
+      <p class="desc">Bella Center M1 → Christianshavn → M2 → CPH Terminal 3 (metro 24 saat açık, ~6 dk sıklık). Tax-Free'li ürün varsa bagajdan önce damgalat.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Copenhagen+Airport+Terminal+3">📍 CPH Terminal 3</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- UCUZ & İYİ YEMEK REHBERİ -->
+  <section class="section" id="yemek">
+    <div class="day-head food-head">
+      <div class="day-title">🍽️ Ucuz &amp; İyi Yemek Rehberi (Rota Üstü)</div>
+      <div class="day-sub">Aralık kış saatleri doğrulandı · Bahşiş yok · 1 DKK ≈ 7,50 TL</div>
+    </div>
+
+    <div class="card food">
+      <div class="card-top">
+        <span class="time">Çarşamba · Tivoli &amp; Vesterbro</span>
+        <span class="price food-p">90–150 DKK</span>
+      </div>
+      <ul class="food-list">
+        <li><strong>⭐ Tivoli Food Hall</strong> (Bernstorffsgade 3, 21:00–22:00 açık): <em>Gasoline Grill</em> organik burger (<strong>100–110 DKK</strong>, menü 155 DKK) + <em>Hallernes Smørrebrød</em> (Patates 78, Yumurta-Karides 82, Tavuk 82, Roast Beef 88, Somon 120 DKK — <em>Flæskesteg domuzdur</em>).</li>
+        <li><strong>Killer Kebab</strong> (Viktoriagade, Tivoli'ye 6 dk): Şef işi falafel/et dürüm (<strong>90–120 DKK</strong>).</li>
+        <li><strong>La Neta</strong> (Vesterbrogade): Otantik Meksika taco, tanesi 35–50 DKK (3 taco <strong>~130 DKK</strong>).</li>
+        <li><strong>GoBoat Piknik Tüyosu:</strong> <em>Netto / Meny</em> (Islands Brygge) → 1 şişe şarap + peynir/kraker = 2 kişi toplam <strong>~130 DKK</strong>.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Tivoli+Food+Hall+Copenhagen">📍 Food Hall</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Killer+Kebab+Viktoriagade+Copenhagen">📍 Killer Kebab</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=La+Neta+Vesterbro+Copenhagen">📍 La Neta</a>
+      </div>
+    </div>
+
+    <div class="card food">
+      <div class="card-top">
+        <span class="time">Perşembe · Hillerød · Helsingør · Louisiana</span>
+        <span class="price food-p">80–150 DKK</span>
+      </div>
+      <ul class="food-list">
+        <li><strong>⭐ Værftets Madmarked (Helsingør)</strong> — <em>Perş 11:00–20:00 AÇIK!</em> Kronborg'un dibindeki sıcak tersane hangarında 15 dünya mutfağı (<strong>95–150 DKK</strong>). Günün ana yemeğini mutlaka burada ye!</li>
+        <li><strong>Café Havehuset (Hillerød)</strong> — Saray bahçesinde, Çarş–Cuma 12:00–16:00 açık. <em>Smørrebrød</em> <strong>50–100 DKK</strong>.</li>
+        <li><strong>Big Mamma Gastronomia (Hillerød)</strong> — İtalyan dilim pizza/panini/makarna <strong>75–130 DKK</strong>.</li>
+        <li><strong>Louisiana Café taktiği:</strong> Akşam tabakları 150–200 DKK (2 tabak gerekir → 300+ DKK). Yemeği Helsingør'da yiyip burada <strong>deniz manzaralı kahve + pasta (~90 DKK)</strong> al!</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Vaerftets+Madmarked+Helsingor">📍 Madmarked</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Big+Mamma+Gastronomia+Hillerod">📍 Big Mamma</a>
+      </div>
+    </div>
+
+    <div class="card food">
+      <div class="card-top">
+        <span class="time">Cuma · Roskilde &amp; Tango Öncesi (6A Rotası)</span>
+        <span class="price food-p">75–155 DKK</span>
+      </div>
+      <ul class="food-list">
+        <li><strong>Café Knarr (Roskilde)</strong> — Viking Müzesi limanında her gün 10:00–16:00 açık (mutfak 15:00 kapanır, biletsiz girilir): Fiyort manzaralı sıcak öğle/çorba <strong>100–155 DKK</strong>.</li>
+        <li><strong>Roskilde Merkez (Algade):</strong> <em>Rustik Bageriet</em> (ekşi maya sandviç + kahve <strong>60–90 DKK</strong>) veya <em>Café Satchmo</em> (<strong>110–160 DKK</strong>).</li>
+        <li><strong>Tango Öncesi (6A üstü Nørrebro):</strong> <strong>Poulette</strong> (efsane çıtır tavuk sandviç <strong>~95–115 DKK</strong>) veya <strong>Nørrebrogade / Sankt Hans Torv</strong> (şavarma/falafel/pizza <strong>75–125 DKK</strong>). Ya da otel yanı <strong>Field's Food Lounge</strong> (<strong>90–140 DKK</strong>).</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Poulette+Norrebro+Copenhagen">📍 Poulette</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cafe+Satchmo+Roskilde">📍 Café Satchmo</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fields+Copenhagen+Orestad">📍 Field's</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">💡 3 Altın Tasarruf Kuralı</div>
+      <p class="desc"><strong>1) Bahşiş yok:</strong> Menüdeki fiyat son fiyattır. &nbsp;<strong>2) Şişe suya 60 DKK verme:</strong> Musluk suyu (<em>postevand</em>) iste. &nbsp;<strong>3) Kahvaltı &amp; Too Good To Go:</strong> Fırınlardan (<em>Lagkagehuset</em>, <em>Hart</em>) peynirli sıcak ekmek (<em>bolle med ost</em>) + kahve <strong>60–85 DKK</strong>; akşam kapanışta <em>Too Good To Go</em> ile <strong>39–49 DKK</strong>'ya koca poşet çörek/sandviç düşer!</p>
+    </div>
+  </section>
+
+  <!-- BİLET & BÜTÇE -->
+  <section class="section" id="bilgi">
+    <div class="day-head">
+      <div class="day-title">💰 Hızlı Bütçe (Tek Kişi) &amp; Çanta</div>
+      <div class="day-sub">1 DKK ≈ 7,50 TL · Sadece girdiğin kapıyı ödersin</div>
+    </div>
+    <div class="card">
+      <table class="kv">
+        <tr><td>4 Gün Ulaşım (Small 24h + Large 48h)</td><td>420 DKK</td></tr>
+        <tr><td>GoBoat Pod (1 saat — tekne 649 DKK / 2)</td><td>325 DKK</td></tr>
+        <tr><td>Tivoli Noel Işıkları giriş</td><td>210 DKK</td></tr>
+        <tr><td>Cuma Tango — Julemilonga (nakit)</td><td>100 DKK</td></tr>
+        <tr><td>Opsiyonel müzeler (2–4 yer seçersen)</td><td>250–450 DKK</td></tr>
+        <tr><td><strong>Gerçekçi Gezi Toplamı (1 kişi)</strong></td><td><strong>~1.300–1.500 DKK</strong></td></tr>
+        <tr><td>Proshop Blender (tek ürün)</td><td>2.999 DKK</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="title">🎒 Çanta Kontrol Listesi</div>
+      <p class="desc">Pasaport · eSIM · Type C fiş · Temassız kart · Gmail Proshop QR maili · <strong>Tango ayakkabısı</strong> · <strong>Mayo</strong> (CopenHot istersen) · <strong>250 DKK nakit</strong> (CPH ATM) · Valizde blender için ~10 kg boş yer.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  try {
+    function upd(){
+      var d = new Date();
+      var s = d.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Copenhagen', hour: '2-digit', minute: '2-digit' });
+      var el = document.getElementById('cphClock');
+      if (el) el.textContent = 'Kopenhag: ' + s;
+    }
+    upd(); setInterval(upd, 30000);
+    var saved = JSON.parse(localStorage.getItem('dk_plan_checks_v2') || '{}');
+    document.querySelectorAll('.card[data-id]').forEach(function(card){
+      var id = card.getAttribute('data-id');
+      var cb = card.querySelector('.chk');
+      if (!cb) return;
+      if (saved[id]) { cb.checked = true; card.classList.add('done'); }
+      cb.addEventListener('change', function(){
+        saved[id] = cb.checked;
+        card.classList.toggle('done', cb.checked);
+        localStorage.setItem('dk_plan_checks_v2', JSON.stringify(saved));
+      });
+    });
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
