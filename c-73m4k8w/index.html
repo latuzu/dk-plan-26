@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cüzdan Kontrol">
-<title>Kayıp Cüzdan · Adım Adım Kontrol Listesi</title>
+<title>Kayıp Cüzdan · Güncel Adım Adım Liste</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -14,14 +14,10 @@
     --ink: #0f172a;
     --muted: #475569;
     --line: #e2e8f0;
-    --red-bg: #fef2f2;
-    --red-bd: #dc2626;
-    --amber-bg: #fffbeb;
-    --amber-bd: #d97706;
-    --blue-bg: #eff6ff;
-    --blue-bd: #2563eb;
     --green-bg: #f0fdf4;
     --green-bd: #16a34a;
+    --amber-bg: #fffbeb;
+    --amber-bd: #d97706;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -106,7 +102,7 @@
   .h-blue { background: #1e3a8a; }
   .h-green { background: #166534; }
   .sec-title { font-size: 16px; font-weight: 800; margin: 0; }
-  .sec-sub { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+  .sec-sub { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
 
   .item {
     display: flex;
@@ -158,17 +154,6 @@
   .btn-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
   .btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 
-  .info-card {
-    background: var(--amber-bg);
-    border: 1px solid #fde68a;
-    border-left: 4px solid var(--amber-bd);
-    border-radius: 12px;
-    padding: 11px 13px;
-    margin: 10px 0;
-    font-size: 13.8px;
-    color: #451a03;
-  }
-
   .tpl-box {
     background: #fff;
     border: 1px solid #cbd5e1;
@@ -194,14 +179,14 @@
 
 <div class="topbar">
   <div class="top-row">
-    <div class="brand">👛 Kayıp Cüzdan · Adım Adım</div>
+    <div class="brand">👛 Kayıp Cüzdan · Güncel Liste</div>
     <div class="prog-txt" id="progTxt">0 / 0 tamamlandı</div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
   <nav class="nav">
     <a href="#s1">1. Bu Gece</a>
-    <a href="#s2">2. Yarın Sabah</a>
-    <a href="#s3">3. Öğlen İptal</a>
+    <a href="#s2">2. Sabah Polis</a>
+    <a href="#s3">3. İtiraz/Kart</a>
     <a href="#s4">4. Türkiye</a>
   </nav>
 </div>
@@ -209,145 +194,88 @@
 <div class="wrap">
 
   <div class="calm-box">
-    <strong>💚 İçiniz rahat olsun:</strong> Pasaport sizde olduğu için uçuşunuzda ve dönüşünüzde hiçbir sorun yok. Kopenhag Konsolosluğu'na gitmeniz veya gazete ilanı vermeniz gerekmiyor. Adımları sırayla tikleyip ilerleyebilirsiniz.
+    <strong>💚 En büyük adım bitti:</strong> 6 bankanın tüm kartları kapatıldı ve pasaport sende olduğu için dönüş uçuşunda hiçbir sorun yok. Kopenhag Konsolosluğu'na gitmek gerekmiyor. Kalan adımları sırayla tikleyip ilerleyebilirsin.
   </div>
 
   <!-- AŞAMA 1 -->
   <section class="section" id="s1">
     <div class="sec-head h-red">
-      <div class="sec-title">1. 🚨 Hemen Bu Gece Yapılacaklar (5 dk)</div>
-      <div class="sec-sub">Danimarka'da temassız ödeme PIN'siz geçer — 6 banka/para kartını hemen kapatın!</div>
+      <div class="sec-title">1. 🪪 Bu Gece (Sadece 2 Dakika)</div>
+      <div class="sec-sub">Kimlik güvenliğini anında kapat, sonra rahatça uyu</div>
     </div>
 
-    <label class="item" data-id="b1">
+    <label class="item" data-id="n1">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">Garanti Paracard (Banka Kartı) — Geçici Kapat</div>
-        <p class="it-desc">Garanti BBVA mobil uygulamasından banka kartını geçici kapat (veya Temassız + Yurt Dışı + İnternet'i kapat).</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b2">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">Yapı Kredi Banka Kartı — Geçici Kapat</div>
-        <p class="it-desc">Yapı Kredi Mobil → Kartlarım → Banka kartını geçici kapat / tüm alışveriş yetkilerini kapat.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b3">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">İş Bankası Bankamatik / Para Kartı — Geçici Kapat</div>
-        <p class="it-desc">İşCep → Kartlar → Bankamatik kartını geçici kullanıma kapat.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b4">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">VakıfBank Para Kartı — Geçici Kapat</div>
-        <p class="it-desc">VakıfBank Mobil → Kartlar → Banka kartını geçici kullanıma kapat.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b5">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">Enpara Banka Kartı — Geçici Kapat</div>
-        <p class="it-desc">Enpara uygulamasından Encard'ı geçici kapat / tüm harcama yetkilerini kapat.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b6">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">DenizBank Banka Kartı — Geçici Kapat</div>
-        <p class="it-desc">MobilDeniz → Kartlar → Banka kartını geçici kullanıma kapat.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b7">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">⏰ Yarın İçin Alarm Kur (24 Saat Kilidi!)</div>
-        <p class="it-desc">24 saatlik geçici kapatılan kredi kartları yarın akşam otomatik açılabilir! Yarın <strong>15:00</strong>'e alarm kurun.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="b8">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">🛡️ e-Devlet: MERSİS Şirket Ortaklığı Kısıtı Koy (1 dk)</div>
-        <p class="it-desc">Sıfır zararı var, cüzdan bulunursa 10 saniyede geri kalkar. Arama çubuğuna <strong>"Ortak / Yetkili Olunmasına Yönelik Kısıtlama İşlemleri (MERSİS)"</strong> yazıp aktif et.</p>
+        <div class="it-title">e-Devlet: T.C. Kimlik Kartı Kayıp Bildirimi Yap</div>
+        <p class="it-desc">Kart izinsiz kullanıldığı için beklemeden eski kimliği geçersiz kıl. *(e-Devlet açılmazsa ALO 199 yurt dışı: <code>+90 850 199 99 99</code>)*</p>
         <div class="actions">
-          <a class="btn btn-blue" href="https://www.turkiye.gov.tr/ticaret-ortak-yetkili-olunmasina-yonelik-kisitlama-islemleri-mersis" target="_blank">🔗 e-Devlet MERSİS Aç</a>
+          <a class="btn btn-blue" href="https://www.turkiye.gov.tr/nvi-tc-kimlik-karti-kayip-bildirimi" target="_blank">🔗 e-Devlet Kayıp Kimlik</a>
+          <a class="btn" href="tel:+908501999999">📞 ALO 199</a>
         </div>
       </div>
     </label>
 
-    <div class="info-card">
-      <strong>⏳ Önemli:</strong> <strong>T.C. Kimlik Kartı Kayıp Bildirimi</strong>'ni bu gece yapmayın — yapınca kimlik geri dönülmez iptal olur. Yarın öğlene kadar Tivoli / Polis cevabını beklemek daha akıllıca!
-    </div>
+    <label class="item" data-id="n2">
+      <input type="checkbox" class="chk">
+      <div class="it-body">
+        <div class="it-title">e-Devlet: MERSİS Şirket Ortaklığı / Yetki Kısıtı Koy</div>
+        <p class="it-desc">Kimlik bilgileriyle izinsiz şirket açılmasını veya yetkili eklenmesini %100 engeller.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="https://www.turkiye.gov.tr/ticaret-ortak-yetkili-olunmasina-yonelik-kisitlama-islemleri-mersis" target="_blank">🔗 e-Devlet MERSİS Kısıtı</a>
+        </div>
+      </div>
+    </label>
+
+    <label class="item" data-id="n3">
+      <input type="checkbox" class="chk">
+      <div class="it-body">
+        <div class="it-title">📸 Garanti İzinsiz İşlem Ekran Görüntüsünü Sakla</div>
+        <p class="it-desc"><code>20:43 · 10.000,00 EGP · GEIDEA*AL MO</code> işleminin ekran görüntüsünü telefonunda hazır tut — yarın sabah polise ve harcama itirazına göstereceğiz. *(Ehliyet için bu gece bir işlem gerekmiyor.)*</p>
+      </div>
+    </label>
   </section>
 
   <!-- AŞAMA 2 -->
   <section class="section" id="s2">
     <div class="sec-head h-amber">
-      <div class="sec-title">2. ☀️ Yarın Sabah (09:00–11:00) · Kayıp Eşya Kontrolü</div>
-      <div class="sec-sub">Danimarka'da bulunma oranı çok yüksek — gece temizlik ekipleri sabah teslim ediyor</div>
+      <div class="sec-title">2. 👮 Yarın Sabah (08:00+) · Kopenhag Polis Raporu</div>
+      <div class="sec-sub">Tam tren istasyonunun içinde — gün planını hiç bozmadan 15 dk!</div>
     </div>
 
-    <label class="item" data-id="m1">
+    <label class="item" data-id="p1">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">🎡 Tivoli Kayıp Eşya'ya Mail At &amp; Ara</div>
-        <p class="it-desc">Tivoli'de verilen karttaki kanal + ana iletişim: <code>info@tivoli.dk</code> / <code>+45 33 15 10 01</code>.</p>
+        <div class="it-title">Merkez İstasyon Polis Bürosu'na Git (08:00–21:00 Açık)</div>
+        <p class="it-desc"><strong>Københavns Hovedbanegård Politiekspedition</strong> *(Banegårdspladsen 1 — Merkez Tren İstasyonu içi)*. Pasaportu + <code>10.000 EGP</code> ekran görüntüsünü gösterip yazılı hırsızlık tutanağı / <strong>Journalnummer</strong> al.</p>
         <div class="actions">
-          <a class="btn btn-dark" href="tel:+4533151001">📞 Tivoli Ara</a>
-          <a class="btn" href="mailto:info@tivoli.dk?subject=Lost%20Wallet%20-%20December%202">✉️ Tivoli Mail</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Kobenhavns+Hovedbanegard+Politiekspedition+Banegardspladsen+1">📍 Polis Bürosu Harita</a>
+          <a class="btn" href="tel:+45114">📞 Polis +45 114</a>
         </div>
       </div>
     </label>
 
-    <label class="item" data-id="m2">
+    <label class="item" data-id="p2">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">🚤 GoBoat'a Mail At (Tekne / Battaniye Arası!)</div>
-        <p class="it-desc">Islands Brygge iskelesi, tekne veya battaniyelerin arasında düşmüş olabilir: <code>info@goboat.dk</code> / <code>+45 40 26 10 25</code>.</p>
+        <div class="it-title">Polisten Kayıp Eşya (Hittegods) Kontrolünü İste &amp; Tivoli'ye Bak</div>
+        <p class="it-desc">Hırsızlar kartları alıp kimlik/ehliyeti sokağa bırakabiliyor; polisten kayıp eşya sistemini kontrol etmesini iste. Ayrıca Tivoli'ye de bir kontrol: <code>+45 33 15 10 01</code> / <code>info@tivoli.dk</code>.</p>
         <div class="actions">
-          <a class="btn" href="mailto:info@goboat.dk?subject=Lost%20Wallet%20on%20GoBoat%20Pod%20-%20Dec%202%2015%3A15">✉️ GoBoat Mail</a>
-          <a class="btn" href="tel:+4540261025">📞 GoBoat Ara</a>
-        </div>
-      </div>
-    </label>
-
-    <label class="item" data-id="m3">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">👮 Kopenhag Polisi Kayıp Eşya'ya (Hittegodskontor) Mail At / Ara</div>
-        <p class="it-desc">Danimarka'da Tivoli, metro ve sokakta bulunan cüzdan/kimlikler yasayla polise teslim edilir. Telefon: <strong>09:00–11:00</strong> arası <code>+45 38 74 88 22</code>.</p>
-        <div class="actions">
-          <a class="btn btn-dark" href="tel:+4538748822">📞 Polis Kayıp Eşya</a>
-          <a class="btn" href="mailto:kbh-lost@politi.dk?subject=Lost%20Wallet%20%26%20Turkish%20ID%20-%20Dec%202">✉️ Polis Mail</a>
+          <a class="btn" href="tel:+4533151001">📞 Tivoli</a>
+          <a class="btn" href="mailto:info@tivoli.dk?subject=Stolen%20%2F%20Lost%20Wallet%20-%20December%202">✉️ Tivoli Mail</a>
+          <a class="btn" href="mailto:kbh-lost@politi.dk?subject=Lost%20Turkish%20ID%20%26%20Wallet%20-%20Dec%202">✉️ Polis Kayıp Eşya</a>
         </div>
       </div>
     </label>
 
     <div class="tpl-box">
-      <strong>📋 Kopyala-Yapıştır İngilizce Mail Metni</strong> *(boşlukları doldurup gönderebilirsiniz)*:
-      <pre class="tpl-pre" id="mailTpl">Hello,
+      <strong>📋 Polis Memuruna Gösterebileceğin Hazır İngilizce Metin:</strong>
+      <pre class="tpl-pre" id="polTpl">Hello, my wallet was stolen yesterday (December 2, 2026) around Tivoli Gardens in Copenhagen.
 
-I lost my wallet today (December 2, 2026) between 15:00 and 20:00 in Copenhagen (around Islands Brygge / Tivoli Gardens).
+Inside: Turkish National ID card, Turkish Driver's License, and Turkish bank/credit cards.
+There is already an unauthorized fraudulent charge of 10,000 EGP (GEIDEA*AL MO) on my card at 18:43 local time (20:43 Turkish time).
 
-Details:
-- Name on ID & cards: [AD SOYAD]
-- Wallet description: [RENK / MARKA, örn: small black leather wallet]
-- Contents: Turkish national ID card, Turkish driver's license, Turkish bank cards.
-
-We are staying in Copenhagen until Saturday, December 5. If found, please contact me by email or phone: [+90 ...].
-
-Thank you very much for your help!</pre>
+I need an official written police report / Journalnummer for my bank's fraud chargeback claim, and could you also check if my ID/wallet was turned in to Lost & Found (Hittegods)? Thank you.</pre>
       <button type="button" class="btn btn-blue" id="copyBtn">📋 Metni Kopyala</button>
       <span class="copied-msg" id="copiedMsg">Kopyalandı! ✅</span>
     </div>
@@ -356,69 +284,23 @@ Thank you very much for your help!</pre>
   <!-- AŞAMA 3 -->
   <section class="section" id="s3">
     <div class="sec-head h-blue">
-      <div class="sec-title">3. 🕛 Yarın Öğlene Kadar Bulunmazsa (Kalıcı İptal)</div>
-      <div class="sec-sub">24 saatlik kilit dolmadan kartları kalıcı iptal edip yenisini isteyin</div>
+      <div class="sec-title">3. 💳 Harcama İtirazı (Chargeback) &amp; Banka Takibi</div>
+      <div class="sec-sub">5464 sayılı Kanun m. 12 güvencesiyle paranı geri alma süreci</div>
     </div>
 
     <label class="item" data-id="c1">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">Garanti — Kredi + Paracard Kalıcı İptal &amp; Yenile</div>
-        <p class="it-desc">Uygulama veya çağrı merkezinden "Kayıp/Çalıntı → İptal ve Yeni Kart" talebi aç.</p>
+        <div class="it-title">Garanti BBVA: 10.000 EGP İçin Harcama İtirazı (Chargeback) Aç / Takip Et</div>
+        <p class="it-desc">Garanti BBVA Mobil → <em>Kartlar → Kart İşlem İtirazı</em> üzerinden (veya <code>+90 850 222 0 333</code>) <code>10.000 EGP GEIDEA*AL MO</code> itirazını kontrol et. İşlem provizyondan çıkıp ekstreye yansıyınca polis raporunu (Journalnummer) + uçuş biniş kartını ekle.</p>
       </div>
     </label>
 
     <label class="item" data-id="c2">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">Yapı Kredi — Kredi + Banka Kartı Kalıcı İptal &amp; Yenile</div>
-        <p class="it-desc">İki kartı da kayıp/çalıntı bildirip Türkiye adresine yeni kart iste.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="c3">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">İş Bankası — Kredi + Bankamatik Kalıcı İptal &amp; Yenile</div>
-        <p class="it-desc">İşCep veya müşteri hizmetlerinden ikisini de iptal &amp; yenile.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="c4">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">VakıfBank — Kredi + Banka Kartı Kalıcı İptal &amp; Yenile</div>
-        <p class="it-desc">İki kartı da kalıcı iptal ettirip yenisini iste.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="c5">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">Enpara + DenizBank — Banka Kartları Kalıcı İptal &amp; Yenile</div>
-        <p class="it-desc">İki banka kartını da uygulama / canlı destek üzerinden kalıcı iptal &amp; yenile.</p>
-      </div>
-    </label>
-
-    <label class="item" data-id="c6">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">🪪 e-Devlet: T.C. Kimlik Kartı Kayıp Bildirimi Yap</div>
-        <p class="it-desc">Yarın öğlene kadar cüzdan çıkmadıysa e-Devlet'ten <strong>"T.C. Kimlik Kartı Kayıp Bildirimi"</strong> yap (eski kimlik anında geçersiz olur).</p>
-        <div class="actions">
-          <a class="btn btn-blue" href="https://www.turkiye.gov.tr/nvi-tc-kimlik-karti-kayip-bildirimi" target="_blank">🔗 e-Devlet Kayıp Kimlik</a>
-        </div>
-      </div>
-    </label>
-
-    <label class="item" data-id="c7">
-      <input type="checkbox" class="chk">
-      <div class="it-body">
-        <div class="it-title">📄 (Opsiyonel) Yazılı Polis Tutanağı Gerekli mi?</div>
-        <p class="it-desc"><strong>Türkiye'de kimlik/ehliyet çıkarmak için ZORUNLU DEĞİL.</strong> Sadece seyahat sigortasından masraf isteyecekseniz veya çalınma şüphesi varsa <code>+45 114</code> arayın ya da Merkez İstasyon arkasındaki <strong>Politigården</strong>'a (Hambrosgade 21, Hft içi 09:00–14:00) uğrayın. Yoksa gezinizi bozmayın!</p>
-        <div class="actions">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Politigarden+Hambrosgade+21+Copenhagen">📍 Politigården Harita</a>
-        </div>
+        <div class="it-title">Diğer 5 Bankada Provizyon / Ekstre Kontrolü Yap</div>
+        <p class="it-desc">Yapı Kredi, İş Bankası, VakıfBank, Enpara ve DenizBank uygulamalarından bilgin dışı başka bir provizyon olup olmadığını 1 kez daha kontrol et ve yeni kart kargo adreslerini teyit et.</p>
       </div>
     </label>
   </section>
@@ -427,30 +309,30 @@ Thank you very much for your help!</pre>
   <section class="section" id="s4">
     <div class="sec-head h-green">
       <div class="sec-title">4. 🇹🇷 Türkiye'ye Dönünce Yenileme (Tek Randevuda!)</div>
-      <div class="sec-sub">Polis tutanağı ve gazete ilanı GEREKMİYOR — her şey çok pratik</div>
+      <div class="sec-sub">Polis tutanağı ve gazete ilanı gerekmez — hepsi çok pratik</div>
     </div>
 
     <label class="item" data-id="t1">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">📸 1 Adet Biyometrik Fotoğraf + Aile Hekimi Sağlık Raporu</div>
-        <p class="it-desc">Son 6 ayda çekilmiş biyometrik fotoğraf (hem kimlik hem ehliyet için) ve ehliyet yenileme için aile hekiminden <em>sürücü olur sağlık raporu</em>.</p>
+        <div class="it-title">📸 1 Biyometrik Fotoğraf + Aile Hekimi Sürücü Sağlık Raporu</div>
+        <p class="it-desc">Son 6 ay içinde çekilmiş 1 biyometrik fotoğraf (kimlik ve ehliyet için) + aile hekiminden ehliyet sağlık raporu.</p>
       </div>
     </label>
 
     <label class="item" data-id="t2">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">💳 Kayıp Kimlik + Kayıp Ehliyet Harçlarını Mobil Bankadan Öde</div>
-        <p class="it-desc">Randevuya gitmeden mobil bankacılıktan / Dijital Vergi Dairesi'nden yatır (makbuz sistemde otomatik görünür).</p>
+        <div class="it-title">💳 Kayıp Kimlik + Kayıp Ehliyet Harçlarını Mobil Bankadan Yatır</div>
+        <p class="it-desc">Randevu öncesi mobil bankadan veya Dijital Vergi Dairesi'nden öde (sistemde otomatik görünür).</p>
       </div>
     </label>
 
     <label class="item" data-id="t3">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">🏛️ NVİ'den Tek Seferde Kimlik + Ehliyet Randevusu Al</div>
-        <p class="it-desc"><strong>randevu.nvi.gov.tr</strong> veya ALO 199'dan aynı güne hem Kimlik (Kayıp) hem Ehliyet (Kayıp) randevusu alın. İsterseniz ehliyeti yeni kimliğe de yükletebilirsiniz!</p>
+        <div class="it-title">🏛️ NVİ'den Tek Randevuda Yeni Kimlik + Yeni Ehliyet Al</div>
+        <p class="it-desc"><strong>randevu.nvi.gov.tr</strong>'den aynı güne hem Kayıp Kimlik hem Kayıp Ehliyet randevusu al. İstersen ehliyeti yeni kimliğe yükletip tek kart taşıyabilirsin!</p>
         <div class="actions">
           <a class="btn btn-blue" href="https://randevu.nvi.gov.tr/" target="_blank">🔗 randevu.nvi.gov.tr</a>
         </div>
@@ -460,8 +342,8 @@ Thank you very much for your help!</pre>
     <label class="item" data-id="t4">
       <input type="checkbox" class="chk">
       <div class="it-body">
-        <div class="it-title">📜 Sertifika Yenileme (Acil Değil)</div>
-        <p class="it-desc">Dönünce sertifikayı veren kurumdan kopyasını / yenisini talep et. (Kumarhane kartları düşük öncelikli, acil işlem gerekmez.)</p>
+        <div class="it-title">📜 Sertifika Yenileme &amp; Yeni Banka Kartları</div>
+        <p class="it-desc">Yeni banka/kredi kartları 3–7 iş gününde eve gelir. Sertifikayı veren kurumdan kopyasını talep edebilirsin.</p>
       </div>
     </label>
   </section>
@@ -471,7 +353,7 @@ Thank you very much for your help!</pre>
 <script>
 (function(){
   try {
-    var key = 'dk_wallet_checklist_v1';
+    var key = 'dk_wallet_checklist_v2';
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
     var items = document.querySelectorAll('.item[data-id]');
     function updateProg(){
@@ -498,7 +380,7 @@ Thank you very much for your help!</pre>
     var copyBtn = document.getElementById('copyBtn');
     if (copyBtn) {
       copyBtn.addEventListener('click', function(){
-        var txt = document.getElementById('mailTpl').textContent;
+        var txt = document.getElementById('polTpl').textContent;
         if (navigator.clipboard) {
           navigator.clipboard.writeText(txt).then(function(){
             var m = document.getElementById('copiedMsg');
