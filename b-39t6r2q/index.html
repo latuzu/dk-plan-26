@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bugün · 3 Ara">
-<title>Bugünün Planı · 3 Aralık Perşembe</title>
+<title>Bugünün Planı · 3 Aralık Perşembe (Canlı)</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -14,13 +14,11 @@
     --ink: #0f172a;
     --muted: #475569;
     --line: #e2e8f0;
-    --blue-bg: #eff6ff;
-    --blue-bd: #2563eb;
+    --green-bg: #f0fdf4;
+    --green-bd: #16a34a;
     --pink-bd: #db2777;
     --food-bg: #fff7ed;
     --food-bd: #ea580c;
-    --amber-bg: #fffbeb;
-    --amber-bd: #d97706;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -101,14 +99,14 @@
 
   .wrap { max-width: 600px; margin: 0 auto; padding: 10px 12px 12px 12px; }
 
-  .ticket-strip {
-    background: var(--blue-bg);
-    border-left: 4px solid var(--blue-bd);
+  .done-strip {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green-bd);
     border-radius: 10px;
     padding: 8px 11px;
     margin-bottom: 10px;
-    font-size: 13.5px;
-    color: #1e3a8a;
+    font-size: 13.3px;
+    color: #14532d;
   }
 
   .section { scroll-margin-top: 98px; }
@@ -121,7 +119,6 @@
     padding: 9px 13px;
     margin-bottom: 9px;
   }
-  .sec-head.h-amber { background: #92400e; }
   .sec-head.h-food { background: #9a3412; }
   .sec-title { font-size: 15.5px; font-weight: 800; margin: 0; }
   .sec-sub { font-size: 12.2px; opacity: 0.9; margin-top: 2px; }
@@ -195,13 +192,6 @@
 
   .title { font-size: 15.5px; font-weight: 700; margin: 2px 0 4px 0; }
   .desc { font-size: 13.8px; color: var(--muted); margin: 0; }
-  .desc code {
-    background: #f1f5f9;
-    color: #0f172a;
-    padding: 1px 5px;
-    border-radius: 5px;
-    font-size: 12.8px;
-  }
   .food-list { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.6px; color: #334155; }
   .food-list li { margin-bottom: 5px; }
 
@@ -222,29 +212,7 @@
     cursor: pointer;
   }
   .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
   .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
-
-  .tpl-pre {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 10px;
-    font-family: inherit;
-    font-size: 13.5px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    margin: 7px 0 0 0;
-    color: #0f172a;
-    line-height: 1.45;
-  }
-  .copied-msg {
-    display: none;
-    font-size: 13px;
-    font-weight: 700;
-    color: #15803d;
-    align-self: center;
-  }
 
   .footer-links {
     margin-top: 16px;
@@ -262,100 +230,80 @@
 
 <div class="topbar">
   <div class="top-row">
-    <div class="brand">🇩🇰 Bugün · 3 Aralık Perşembe</div>
+    <div class="brand">🇩🇰 Bugün · 3 Aralık (Kalan Plan)</div>
     <div class="meta-right">
       <span class="clock" id="cphClock">Kopenhag: --:--</span>
-      <span class="prog-pill" id="progTxt">0/5</span>
+      <span class="prog-pill" id="progTxt">0/4</span>
     </div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
   <nav class="nav">
-    <a href="#plan">📍 Program</a>
-    <a href="#polis">👮 Polis Metni</a>
-    <a href="#ekstra" class="nav-food">🍽️ Yemek &amp; AVM</a>
+    <a href="#plan">📍 Kalan Rota</a>
+    <a href="#yemek" class="nav-food">🍽️ Yemek</a>
+    <a href="#defter">📓 Defter &amp; AVM</a>
   </nav>
 </div>
 
 <div class="wrap">
 
-  <div class="ticket-strip">
-    <strong>🎫 09:00 Bilet:</strong> Bella Center makineden <strong>City Pass Large (48h)</strong> — <strong>320 DKK/kişi</strong> <em>(Cmt 09:00 CPH dönüşüne kadar geçerli)</em>
+  <div class="done-strip">
+    <strong>✅ Tamamlandı:</strong> Polis tutanağı · 7-Eleven atıştırma · Hillerød trenine binildi!<br>
+    <strong>💳 Ödeme:</strong> Bugün her yerde kart/Apple Pay geçer (nakit DKK sadece yarın 20:00 Tango için 200 DKK gerek).
   </div>
 
-  <!-- BUGÜNÜN 5 ADIMI -->
+  <!-- KALAN 4 ADIM -->
   <section class="section" id="plan">
 
-    <div class="card highlight" data-id="p0" data-start="540" data-end="595">
+    <div class="card" data-id="r1" data-start="650" data-end="705">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">09:00–09:55</span>
+          <span class="time">10:50–11:45</span>
           <span class="dur">~55 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
-        <span class="price">320 DKK/kişi</span>
+        <span class="price free">Trendesiniz</span>
       </div>
-      <div class="title">🚆 Large 48h Al → 👮 Merkez İstasyon Polis Bürosu</div>
-      <p class="desc"><strong>1) Bilet:</strong> Bella Center St. makinesinden <strong>City Pass Large (48h)</strong> al (<code>Language → English</code>, kartla öde).<br><strong>2) Gidiş (~12 dk):</strong> M1 (1 durak <em>Vestamager</em>) → <strong>Ørestad St.</strong> → DSB trenle 1 durak <strong>København H</strong>.<br><strong>3) Polis (08:00–21:00 açık):</strong> İstasyon içindeki <strong>Københavns Hovedbanegård Politiekspedition</strong> (Banegårdspladsen 1). Pasaport + Garanti <code>10.000 EGP GEIDEA*AL MO</code> ekran görüntüsüyle yazılı tutanak / <strong>Journalnummer</strong> al, kayıp eşya (<em>Hittegods</em>) kontrolü iste. <em>(Eski Halmtorvet 20 kapalıdır.)</em></p>
+      <div class="title">🚆 A S-treni → Hillerød St. → Saraya Yürüyüş</div>
+      <p class="desc">Son durak <strong>Hillerød St.</strong>'de inin (~11:30–11:35). Atıştırmayı hallettiğiniz için duraksamadan <strong>Slotsgade</strong> yaya caddesinden (~15 dk) doğrudan saraya yürüyün (veya kapıdan otobüsle 5 dk — bilet geçerli).</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Kobenhavns+Hovedbanegard+Politiekspedition+Banegardspladsen+1">📍 Polis Bürosu</a>
-        <a class="btn btn-blue" href="#polis">📋 İngilizce Metin</a>
-        <a class="btn" href="tel:+45114">📞 +45 114</a>
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=Hillerod+Station&destination=Frederiksborg+Castle+Hillerod&travelmode=walking">🚶 Saraya Yürü</a>
       </div>
     </div>
 
-    <div class="card" data-id="p1" data-start="600" data-end="645">
+    <div class="card highlight" data-id="r2" data-start="706" data-end="845">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">10:00–10:45</span>
-          <span class="dur">45 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
-        </div>
-        <span class="price free">0 DKK</span>
-      </div>
-      <div class="title">🚆 København H → Hillerød (A S-treni)</div>
-      <p class="desc">Polis çıkışı istasyondan çıkmadan <strong>A hattı S-treni</strong> peronuna geç (<em>Hillerød</em> yönü, her 10 dk'da bir kalkar, ~40 dk) → <strong>Hillerød St.</strong></p>
-      <div class="actions">
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Kobenhavn+H&destination=Frederiksborg+Castle+Hillerod&travelmode=transit">🚆 Hillerød Rota</a>
-      </div>
-    </div>
-
-    <div class="card highlight" data-id="p2" data-start="650" data-end="830">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">10:50–13:50</span>
-          <span class="dur">3 saat</span>
+          <span class="time">11:45–14:05</span>
+          <span class="dur">2 sa 20 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
         <span class="price">125 DKK/kişi</span>
       </div>
-      <div class="title">🏰 Frederiksborg Sarayı + 🎹 13:30 Canlı Org</div>
-      <p class="desc"><strong>10:00–15:00 açık.</strong> <em>Icy Christmas</em> sergisi + <strong>13:30 canlı 400 yıllık Compenius org dinletisi</strong> (rahat yetişiyorsunuz!). Hafif kahve/atıştırmalık istersen bahçedeki <strong>Café Havehuset</strong> (12:00–16:00) veya <strong>Big Mamma Gastronomia</strong> — ama ana yemeği Helsingør'a sakla!</p>
+      <div class="title">🏰 Frederiksborg Sarayı + 🎹 13:30–14:00 Canlı Org</div>
+      <p class="desc"><strong>10:00–15:00 açık</strong> (kartla giriş). Önce saray salonları &amp; <em>Icy Christmas</em> kış sergisi, ardından <strong>13:30–14:00</strong> şapelde (<em>Slotskirken</em>) <strong>400 yıllık Compenius org canlı dinletisi</strong> (30 dk, bilete dahil — sonuna kadar rahatça dinleyin!). Arada sıcak kahve isterseniz bahçede <strong>Café Havehuset</strong> (12:00–16:00).</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Frederiksborg+Castle+Hillerod">📍 Saray</a>
-        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Havehuset+Hillerod">☕ Havehuset</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Big+Mamma+Gastronomia+Hillerod">🍝 Big Mamma</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cafe+Havehuset+Hillerod">☕ Havehuset</a>
       </div>
     </div>
 
-    <div class="card" data-id="p3" data-start="840" data-end="990">
+    <div class="card highlight" data-id="r3" data-start="846" data-end="1035">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">14:00–16:30</span>
-          <span class="dur">~2,5 sa</span>
+          <span class="time">14:15–17:15</span>
+          <span class="dur">~3 saat</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
         <span class="price">135 DKK (ops.)</span>
       </div>
-      <div class="title">🏰 Kronborg Şatosu + 🍽️ Værftets Madmarked (Helsingør)</div>
-      <p class="desc"><strong>14:00</strong>'te Hillerød'den <strong>930R Lokalbanen</strong> (25 dk) → Helsingør (~14:35). Şato <strong>16:00</strong> kapanır (girmezsen liman &amp; boğaz yürüyüşü 0 DKK). <strong>⭐ Günün ana yemeği:</strong> Şatonun hemen yanındaki <strong>Værftets Madmarked</strong> (Perş <strong>11:00–20:00</strong> açık, sıcak tersane hangarı, <strong>95–150 DKK</strong>)!</p>
+      <div class="title">🚆 930R Helsingør → 🏰 Kronborg + ⭐ Værftets Madmarked</div>
+      <p class="desc">Org bitince <strong>Hillerød St.</strong>'ye yürüyüp ilk <strong>930R (Lokaltog)</strong> trenine binin (~14:30, her 30 dk'da bir, 28 dk → <strong>~15:00 Helsingør</strong>).<br><strong>⏰ Dikkat — Kronborg 16:00'da kapanıyor:</strong><br>• <em>İçeri girecekseniz:</em> Önce direkt Kronborg (15:10–16:00, 135 DKK), sonra hemen yanındaki <strong>Værftets Madmarked</strong>'da günün ana yemeği (20:00'ye kadar açık, <strong>95–150 DKK</strong>, kart geçer).<br>• <em>İçeri girmezseniz (0 DKK):</em> Önce Madmarked'da rahatça ana yemeği yiyip sonra dış sur/boğaz yürüyüşü yapın!</p>
       <div class="actions">
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Hillerod+Station&destination=Kronborg+Castle+Helsingor&travelmode=transit">🚆 930R Rota</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kronborg+Castle+Helsingor">📍 Kronborg</a>
@@ -363,11 +311,11 @@
       </div>
     </div>
 
-    <div class="card" data-id="p4" data-start="1005" data-end="1170">
+    <div class="card" data-id="r4" data-start="1036" data-end="1190">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">16:45–19:30</span>
+          <span class="time">17:20–19:45</span>
           <span class="dur">~2,5 sa</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
@@ -375,7 +323,7 @@
         <span class="price">145 DKK (ops.)</span>
       </div>
       <div class="title">🎨 Louisiana Modern Sanat Müzesi (Humlebæk)</div>
-      <p class="desc">Helsingør'dan 10 dk sahil treniyle Humlebæk. <strong>22:00'ye kadar açık!</strong> Işıklı heykel bahçesi + deniz manzaralı sıcak kahve &amp; tatlı (~90 DKK). İstemezsen Helsingør'dan direkt otele dönebilir veya <strong>20:00 öncesi Field's AVM</strong>'ye uğrayabilirsin.</p>
+      <p class="desc">Helsingør'dan 10 dk sahil treni (<em>Kystbanen</em>) → <strong>Humlebæk St.</strong> <strong>22:00'ye kadar açık!</strong> Işıklı heykel bahçesi + deniz manzaralı sıcak kahve &amp; pasta (~90 DKK; ana yemeği Helsingør'da halletmiş oluyorsunuz).<br><strong>Dönüş notu:</strong> Akşam <strong>Field's AVM (20:00 kapanış)</strong> uğramak isterseniz Humlebæk'ten ~18:45'te çıkıp direkt <strong>Ørestad St.</strong>'de inin; yoksa acele etmeden keyfini çıkarıp AVM &amp; defteri yarın Cuma'ya bırakın.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Louisiana+Museum+of+Modern+Art+Humlebaek">📍 Louisiana</a>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Louisiana+Museum+of+Modern+Art+Humlebaek&destination=ibis+Styles+Copenhagen+Orestad&travelmode=transit">🚆 Otele Dönüş</a>
@@ -385,62 +333,34 @@
 
   </section>
 
-  <!-- POLİSTE GÖSTERİLECEK HAZIR METİN -->
-  <section class="section" id="polis">
-    <div class="sec-head h-amber">
-      <div class="sec-title">👮 Poliste Gösterilecek Hazır İngilizce Metin</div>
-      <div class="sec-sub">Københavns Hovedbanegård Politiekspedition · 08:00–21:00</div>
+  <!-- BUGÜNÜN YEMEK ÖZETİ -->
+  <section class="section" id="yemek">
+    <div class="sec-head h-food">
+      <div class="sec-title">🍽️ Kalan Rota Yemek Özeti</div>
+      <div class="sec-sub">Bahşiş yok · Kart geçer · Musluk suyu: postevand</div>
     </div>
-    <div class="card">
-      <pre class="tpl-pre" id="polTpl">Hello, my wallet was stolen yesterday (December 2, 2026) around Tivoli Gardens in Copenhagen.
-
-Inside: Turkish National ID card, Turkish Driver's License, and Turkish bank/credit cards.
-There is already an unauthorized fraudulent charge of 10,000 EGP (GEIDEA*AL MO) on my card at 18:43 local time (20:43 Turkish time).
-
-I need an official written police report / Journalnummer for my bank's fraud chargeback claim, and could you also check if my ID/wallet was turned in to Lost &amp; Found (Hittegods)? Thank you.</pre>
-      <div class="actions">
-        <button type="button" class="btn btn-blue" id="copyBtn">📋 Metni Kopyala</button>
-        <span class="copied-msg" id="copiedMsg">Kopyalandı! ✅</span>
-        <a class="btn" href="tel:+4533151001">📞 Tivoli Kayıp Eşya</a>
-        <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
-      </div>
+    <div class="card food">
+      <ul class="food-list">
+        <li><strong>⭐ Værftets Madmarked (Helsingør)</strong> — <em>11:00–20:00 açık.</em> Kronborg'un dibindeki sıcak tersane hangarı, 15 dünya mutfağı (<strong>95–150 DKK</strong>). Günün ana yemeği!</li>
+        <li><strong>Hillerød'de arada kahve/hafif bir şey gerekirse:</strong> Saray bahçesinde <strong>Café Havehuset</strong> (12:00–16:00) veya saray yolunda <strong>Big Mamma Gastronomia</strong> (11:00–21:00, 75–130 DKK).</li>
+        <li><strong>Louisiana Café taktiği:</strong> Akşam tabakları pahalı; burada sadece <strong>deniz manzaralı kahve + pasta (~90 DKK)</strong> al!</li>
+      </ul>
     </div>
   </section>
 
-  <!-- BUGÜNÜN YEMEK & AKŞAM FIELD'S AVM ÖZETİ -->
-  <section class="section" id="ekstra">
-    <div class="sec-head h-food">
-      <div class="sec-title">🍽️ Bugünün Yemek &amp; Akşam Field's AVM Özeti</div>
-      <div class="sec-sub">Bahşiş yok · Musluk suyu (postevand) iste · 1 DKK ≈ 7,50 TL</div>
+  <!-- DEFTER & FIELD'S AVM -->
+  <section class="section" id="defter">
+    <div class="sec-head">
+      <div class="sec-title">📓 Defter &amp; Field's AVM Kısa Listesi</div>
+      <div class="sec-sub">Field's 20:00'ye kadar · 300+ DKK'da kasada Tax-Free iste</div>
     </div>
-
-    <div class="card food">
-      <div class="card-top">
-        <span class="time">Bugün Rota Üstü Yemekler</span>
-        <span class="price food-p">80–150 DKK</span>
-      </div>
-      <ul class="food-list">
-        <li><strong>⭐ Værftets Madmarked (Helsingør)</strong> — <em>11:00–20:00 açık.</em> Kronborg'un dibindeki sıcak tersane hangarı, 15 dünya mutfağı (<strong>95–150 DKK</strong>). Günün ana yemeğini burada ye!</li>
-        <li><strong>Café Havehuset (Hillerød)</strong> — Saray bahçesinde, 12:00–16:00 açık. <em>Smørrebrød</em> <strong>50–100 DKK</strong>.</li>
-        <li><strong>Big Mamma Gastronomia (Hillerød)</strong> — İtalyan dilim pizza/panini/makarna <strong>75–130 DKK</strong>.</li>
-        <li><strong>Louisiana Café taktiği:</strong> Akşam tabakları pahalı (150–200 DKK × 2). Yemeği Helsingør'da yiyip burada <strong>deniz manzaralı kahve + pasta (~90 DKK)</strong> al!</li>
-      </ul>
-    </div>
-
     <div class="card">
-      <div class="card-top">
-        <span class="time">🛍️ Dönüşte Field's AVM (20:00'ye kadar)</span>
-        <span class="price">Ørestad St.</span>
-      </div>
       <ul class="food-list">
-        <li><strong>📓 Bog &amp; idé (Plan 0):</strong> <strong>Leuchtturm1917 A5 Classic 80g</strong> (<strong>190–220 DKK</strong>, %48–56 avantajlı — ince dolmakalem dostu)</li>
-        <li><strong>Matas:</strong> Möller's Omega-3 150 kapsül (<strong>140–175 DKK</strong>, %47–57) · Olaplex No. 3 (<strong>210–240 DKK</strong>, %45–51)</li>
-        <li><strong>ECCO:</strong> BIOM 2.2 Gore-Tex 45 no — <em>sadece ≤1.000 DKK indirimli etiket varsa</em></li>
+        <li><strong>📓 Field's AVM · Bog &amp; idé (Plan 0, 20:00'ye kadar):</strong> <strong>Leuchtturm1917 A5 Classic 80g</strong> (<strong>190–220 DKK</strong>, %48–56 avantajlı)</li>
+        <li><strong>Field's AVM · Matas:</strong> Möller's Omega-3 150 kapsül (<strong>140–175 DKK</strong>) · Olaplex No. 3 (<strong>210–240 DKK</strong>)</li>
+        <li><strong>Field's AVM · ECCO:</strong> BIOM 2.2 Gore-Tex 45 no — <em>sadece ≤1.000 DKK indirimli etiket varsa</em></li>
+        <li><strong>📓 Merkez Defter (yarın Cuma Roskilde dönüşü çok rahat):</strong> <strong>Stelling Papir &amp; Penne</strong> (Store Kirkestræde 1, Cuma 10–19) → Leuchtturm1917 tam seri · <strong>Etiket Paper</strong> (Amagerbrogade 7, 11–17:30) &amp; <strong>Area Store</strong> (Store Kongensgade 40H) → <strong>Hobonichi 52g Tomoe River</strong> (359–489 DKK)</li>
       </ul>
-      <p class="desc" style="margin-top:7px;"><strong>📓 Merkez Defter Noktaları (özellikle yarın Cuma Roskilde dönüşü çok rahat):</strong><br>
-      • <strong>Stelling Papir &amp; Penne</strong> (Store Kirkestræde 1 · Perş 10–18, <strong>Cuma 10–19</strong>) → Leuchtturm1917 tam seri<br>
-      • <strong>Etiket Paper</strong> (Amagerbrogade 7 · Perş–Cuma 11:00–17:30) &amp; <strong>Area Store</strong> (Store Kongensgade 40H) → <strong>Hobonichi Techo/HON 52g Tomoe River</strong> (359–489 DKK)<br>
-      <em>300+ DKK mağazada kasada mutlaka Tax-Free iste!</em></p>
       <div class="actions">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bog+og+ide+Fields+Copenhagen">📍 Bog &amp; idé (Field's)</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Stelling+Papir+og+Penne+Store+Kirkestraede+1+Copenhagen">📍 Stelling</a>
@@ -453,7 +373,8 @@ I need an official written police report / Journalnummer for my bank's fraud cha
   <div class="footer-links">
     <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
-    <a class="btn" href="../p-94k7m2x/">📖 4 Günlük Tam Rehber</a>
+    <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
+    <a class="btn" href="../p-94k7m2x/">📖 4 Günlük Rehber</a>
   </div>
 
 </div>
@@ -461,7 +382,7 @@ I need an official written police report / Journalnummer for my bank's fraud cha
 <script>
 (function(){
   try {
-    var key = 'dk_today_dec3_v1';
+    var key = 'dk_today_dec3_v2';
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#plan .card[data-id]'));
 
@@ -539,36 +460,6 @@ I need an official written police report / Journalnummer for my bank's fraud cha
     updateProg();
     updateClockAndActive();
     setInterval(updateClockAndActive, 30000);
-
-    var copyBtn = document.getElementById('copyBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function(){
-        var txt = document.getElementById('polTpl').textContent;
-        function showOk(){
-          var m = document.getElementById('copiedMsg');
-          if (m) { m.style.display = 'inline'; setTimeout(function(){ m.style.display = 'none'; }, 2500); }
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(showOk).catch(function(){
-            var ta = document.createElement('textarea');
-            ta.value = txt;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showOk();
-          });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showOk();
-        }
-      });
-    }
   } catch(e) {}
 })();
 </script>
