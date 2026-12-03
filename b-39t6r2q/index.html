@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bugün · 3 Ara">
+<title>Bugünün Planı · 3 Aralık Perşembe</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --blue-bg: #eff6ff;
+    --blue-bd: #2563eb;
+    --pink-bd: #db2777;
+    --food-bg: #fff7ed;
+    --food-bd: #ea580c;
+    --amber-bg: #fffbeb;
+    --amber-bd: #d97706;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 0 48px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 9px 11px 8px 11px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .brand { font-weight: 800; font-size: 15.5px; letter-spacing: -0.2px; }
+  .meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .clock { color: #cbd5e1; }
+  .prog-pill {
+    background: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .prog-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: width 0.2s ease;
+  }
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .nav a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #f8fafc;
+    background: rgba(255,255,255,0.13);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nav a.nav-food { background: rgba(234, 88, 12, 0.48); }
+  .nav a:active { background: rgba(255,255,255,0.28); }
+
+  .wrap { max-width: 600px; margin: 0 auto; padding: 10px 12px 12px 12px; }
+
+  .ticket-strip {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue-bd);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #1e3a8a;
+  }
+
+  .section { scroll-margin-top: 98px; }
+  .section + .section { margin-top: 16px; }
+
+  .sec-head {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 11px;
+    padding: 9px 13px;
+    margin-bottom: 9px;
+  }
+  .sec-head.h-amber { background: #92400e; }
+  .sec-head.h-food { background: #9a3412; }
+  .sec-title { font-size: 15.5px; font-weight: 800; margin: 0; }
+  .sec-sub { font-size: 12.2px; opacity: 0.9; margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .card.done { opacity: 0.52; background: #f1f5f9; }
+  .card.highlight { border-left: 4px solid var(--pink-bd); background: #fffbfd; }
+  .card.food { border-left: 4px solid var(--food-bd); background: var(--food-bg); }
+  .card.now {
+    border: 2px solid #2563eb;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
+  }
+  .card.done.now { border: 1px solid var(--line); box-shadow: none; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .time-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .chk { width: 20px; height: 20px; accent-color: #16a34a; margin: 0; flex-shrink: 0; cursor: pointer; }
+  .time { font-weight: 800; font-size: 14.5px; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .dur {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .live-badge {
+    display: none;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    letter-spacing: 0.2px;
+  }
+  .card.now:not(.done) .live-badge.is-now {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+  }
+  .card.next:not(.done) .live-badge.is-next {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .price {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .price.food-p { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+
+  .title { font-size: 15.5px; font-weight: 700; margin: 2px 0 4px 0; }
+  .desc { font-size: 13.8px; color: var(--muted); margin: 0; }
+  .desc code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 12.8px;
+  }
+  .food-list { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.6px; color: #334155; }
+  .food-list li { margin-bottom: 5px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
+
+  .tpl-pre {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 7px 0 0 0;
+    color: #0f172a;
+    line-height: 1.45;
+  }
+  .copied-msg {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #15803d;
+    align-self: center;
+  }
+
+  .footer-links {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .footer-links .btn { font-size: 12.5px; padding: 6px 9px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">🇩🇰 Bugün · 3 Aralık Perşembe</div>
+    <div class="meta-right">
+      <span class="clock" id="cphClock">Kopenhag: --:--</span>
+      <span class="prog-pill" id="progTxt">0/5</span>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  <nav class="nav">
+    <a href="#plan">📍 Program</a>
+    <a href="#polis">👮 Polis Metni</a>
+    <a href="#ekstra" class="nav-food">🍽️ Yemek &amp; AVM</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div class="ticket-strip">
+    <strong>🎫 09:00 Bilet:</strong> Bella Center makineden <strong>City Pass Large (48h)</strong> — <strong>320 DKK/kişi</strong> <em>(Cmt 09:00 CPH dönüşüne kadar geçerli)</em>
+  </div>
+
+  <!-- BUGÜNÜN 5 ADIMI -->
+  <section class="section" id="plan">
+
+    <div class="card highlight" data-id="p0" data-start="540" data-end="595">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">09:00–09:55</span>
+          <span class="dur">~55 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">320 DKK/kişi</span>
+      </div>
+      <div class="title">🚆 Large 48h Al → 👮 Merkez İstasyon Polis Bürosu</div>
+      <p class="desc"><strong>1) Bilet:</strong> Bella Center St. makinesinden <strong>City Pass Large (48h)</strong> al (<code>Language → English</code>, kartla öde).<br><strong>2) Gidiş (~12 dk):</strong> M1 (1 durak <em>Vestamager</em>) → <strong>Ørestad St.</strong> → DSB trenle 1 durak <strong>København H</strong>.<br><strong>3) Polis (08:00–21:00 açık):</strong> İstasyon içindeki <strong>Københavns Hovedbanegård Politiekspedition</strong> (Banegårdspladsen 1). Pasaport + Garanti <code>10.000 EGP GEIDEA*AL MO</code> ekran görüntüsüyle yazılı tutanak / <strong>Journalnummer</strong> al, kayıp eşya (<em>Hittegods</em>) kontrolü iste. <em>(Eski Halmtorvet 20 kapalıdır.)</em></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Kobenhavns+Hovedbanegard+Politiekspedition+Banegardspladsen+1">📍 Polis Bürosu</a>
+        <a class="btn btn-blue" href="#polis">📋 İngilizce Metin</a>
+        <a class="btn" href="tel:+45114">📞 +45 114</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="p1" data-start="600" data-end="645">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">10:00–10:45</span>
+          <span class="dur">45 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price free">0 DKK</span>
+      </div>
+      <div class="title">🚆 København H → Hillerød (A S-treni)</div>
+      <p class="desc">Polis çıkışı istasyondan çıkmadan <strong>A hattı S-treni</strong> peronuna geç (<em>Hillerød</em> yönü, her 10 dk'da bir kalkar, ~40 dk) → <strong>Hillerød St.</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Kobenhavn+H&destination=Frederiksborg+Castle+Hillerod&travelmode=transit">🚆 Hillerød Rota</a>
+      </div>
+    </div>
+
+    <div class="card highlight" data-id="p2" data-start="650" data-end="830">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">10:50–13:50</span>
+          <span class="dur">3 saat</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">125 DKK/kişi</span>
+      </div>
+      <div class="title">🏰 Frederiksborg Sarayı + 🎹 13:30 Canlı Org</div>
+      <p class="desc"><strong>10:00–15:00 açık.</strong> <em>Icy Christmas</em> sergisi + <strong>13:30 canlı 400 yıllık Compenius org dinletisi</strong> (rahat yetişiyorsunuz!). Hafif kahve/atıştırmalık istersen bahçedeki <strong>Café Havehuset</strong> (12:00–16:00) veya <strong>Big Mamma Gastronomia</strong> — ama ana yemeği Helsingør'a sakla!</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Frederiksborg+Castle+Hillerod">📍 Saray</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Havehuset+Hillerod">☕ Havehuset</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Big+Mamma+Gastronomia+Hillerod">🍝 Big Mamma</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="p3" data-start="840" data-end="990">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">14:00–16:30</span>
+          <span class="dur">~2,5 sa</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">135 DKK (ops.)</span>
+      </div>
+      <div class="title">🏰 Kronborg Şatosu + 🍽️ Værftets Madmarked (Helsingør)</div>
+      <p class="desc"><strong>14:00</strong>'te Hillerød'den <strong>930R Lokalbanen</strong> (25 dk) → Helsingør (~14:35). Şato <strong>16:00</strong> kapanır (girmezsen liman &amp; boğaz yürüyüşü 0 DKK). <strong>⭐ Günün ana yemeği:</strong> Şatonun hemen yanındaki <strong>Værftets Madmarked</strong> (Perş <strong>11:00–20:00</strong> açık, sıcak tersane hangarı, <strong>95–150 DKK</strong>)!</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Hillerod+Station&destination=Kronborg+Castle+Helsingor&travelmode=transit">🚆 930R Rota</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kronborg+Castle+Helsingor">📍 Kronborg</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Vaerftets+Madmarked+Helsingor">🍽️ Madmarked</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="p4" data-start="1005" data-end="1170">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">16:45–19:30</span>
+          <span class="dur">~2,5 sa</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">145 DKK (ops.)</span>
+      </div>
+      <div class="title">🎨 Louisiana Modern Sanat Müzesi (Humlebæk)</div>
+      <p class="desc">Helsingør'dan 10 dk sahil treniyle Humlebæk. <strong>22:00'ye kadar açık!</strong> Işıklı heykel bahçesi + deniz manzaralı sıcak kahve &amp; tatlı (~90 DKK). İstemezsen Helsingør'dan direkt otele dönebilir veya <strong>20:00 öncesi Field's AVM</strong>'ye uğrayabilirsin.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Louisiana+Museum+of+Modern+Art+Humlebaek">📍 Louisiana</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Louisiana+Museum+of+Modern+Art+Humlebaek&destination=ibis+Styles+Copenhagen+Orestad&travelmode=transit">🚆 Otele Dönüş</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fields+Copenhagen+Orestad">🛍️ Field's AVM</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- POLİSTE GÖSTERİLECEK HAZIR METİN -->
+  <section class="section" id="polis">
+    <div class="sec-head h-amber">
+      <div class="sec-title">👮 Poliste Gösterilecek Hazır İngilizce Metin</div>
+      <div class="sec-sub">Københavns Hovedbanegård Politiekspedition · 08:00–21:00</div>
+    </div>
+    <div class="card">
+      <pre class="tpl-pre" id="polTpl">Hello, my wallet was stolen yesterday (December 2, 2026) around Tivoli Gardens in Copenhagen.
+
+Inside: Turkish National ID card, Turkish Driver's License, and Turkish bank/credit cards.
+There is already an unauthorized fraudulent charge of 10,000 EGP (GEIDEA*AL MO) on my card at 18:43 local time (20:43 Turkish time).
+
+I need an official written police report / Journalnummer for my bank's fraud chargeback claim, and could you also check if my ID/wallet was turned in to Lost &amp; Found (Hittegods)? Thank you.</pre>
+      <div class="actions">
+        <button type="button" class="btn btn-blue" id="copyBtn">📋 Metni Kopyala</button>
+        <span class="copied-msg" id="copiedMsg">Kopyalandı! ✅</span>
+        <a class="btn" href="tel:+4533151001">📞 Tivoli Kayıp Eşya</a>
+        <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUGÜNÜN YEMEK & AKŞAM FIELD'S AVM ÖZETİ -->
+  <section class="section" id="ekstra">
+    <div class="sec-head h-food">
+      <div class="sec-title">🍽️ Bugünün Yemek &amp; Akşam Field's AVM Özeti</div>
+      <div class="sec-sub">Bahşiş yok · Musluk suyu (postevand) iste · 1 DKK ≈ 7,50 TL</div>
+    </div>
+
+    <div class="card food">
+      <div class="card-top">
+        <span class="time">Bugün Rota Üstü Yemekler</span>
+        <span class="price food-p">80–150 DKK</span>
+      </div>
+      <ul class="food-list">
+        <li><strong>⭐ Værftets Madmarked (Helsingør)</strong> — <em>11:00–20:00 açık.</em> Kronborg'un dibindeki sıcak tersane hangarı, 15 dünya mutfağı (<strong>95–150 DKK</strong>). Günün ana yemeğini burada ye!</li>
+        <li><strong>Café Havehuset (Hillerød)</strong> — Saray bahçesinde, 12:00–16:00 açık. <em>Smørrebrød</em> <strong>50–100 DKK</strong>.</li>
+        <li><strong>Big Mamma Gastronomia (Hillerød)</strong> — İtalyan dilim pizza/panini/makarna <strong>75–130 DKK</strong>.</li>
+        <li><strong>Louisiana Café taktiği:</strong> Akşam tabakları pahalı (150–200 DKK × 2). Yemeği Helsingør'da yiyip burada <strong>deniz manzaralı kahve + pasta (~90 DKK)</strong> al!</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="time">🛍️ Dönüşte Field's AVM (20:00'ye kadar)</span>
+        <span class="price">Ørestad St.</span>
+      </div>
+      <ul class="food-list">
+        <li><strong>Matas:</strong> Möller's Omega-3 150 kapsül (<strong>140–175 DKK</strong>, %47–57) · Olaplex No. 3 (<strong>210–240 DKK</strong>, %45–51)</li>
+        <li><strong>Elgiganten:</strong> Kobo Libra Colour 32GB (<strong>1.499 DKK</strong>, %34–44; TF ile %44–53)</li>
+        <li><strong>ECCO:</strong> BIOM 2.2 Gore-Tex 45 no — <em>sadece ≤1.000 DKK indirimli etiket varsa</em></li>
+      </ul>
+      <p class="desc" style="margin-top:6px;"><em>300+ DKK mağazada kasada mutlaka Tax-Free iste!</em></p>
+    </div>
+  </section>
+
+  <div class="footer-links">
+    <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
+    <a class="btn" href="../p-94k7m2x/">📖 4 Günlük Tam Rehber</a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  try {
+    var key = 'dk_today_dec3_v1';
+    var saved = JSON.parse(localStorage.getItem(key) || '{}');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#plan .card[data-id]'));
+
+    function updateProg(){
+      var total = cards.length, done = 0;
+      cards.forEach(function(c){ if (c.querySelector('.chk').checked) done++; });
+      var txt = document.getElementById('progTxt');
+      var fill = document.getElementById('progFill');
+      if (txt) txt.textContent = done + '/' + total;
+      if (fill) fill.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
+    }
+
+    function updateClockAndActive(){
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString('tr-TR', {
+        timeZone: 'Europe/Copenhagen',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      var el = document.getElementById('cphClock');
+      if (el) el.textContent = 'Kopenhag: ' + timeStr;
+
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Copenhagen',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(now);
+      var map = {};
+      parts.forEach(function(p){ map[p.type] = p.value; });
+      var dateStr = map.year + '-' + map.month + '-' + map.day;
+      var mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+
+      cards.forEach(function(c){ c.classList.remove('now', 'next'); });
+      if (dateStr === '2026-12-03') {
+        var foundNow = false;
+        cards.forEach(function(c){
+          var s = parseInt(c.getAttribute('data-start'), 10);
+          var e = parseInt(c.getAttribute('data-end'), 10);
+          if (!c.classList.contains('done') && mins >= s && mins <= e) {
+            c.classList.add('now');
+            foundNow = true;
+          }
+        });
+        if (!foundNow) {
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            var e = parseInt(c.getAttribute('data-end'), 10);
+            if (!c.classList.contains('done') && mins < e) {
+              c.classList.add('next');
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    cards.forEach(function(card){
+      var id = card.getAttribute('data-id');
+      var cb = card.querySelector('.chk');
+      if (!cb) return;
+      if (saved[id]) { cb.checked = true; card.classList.add('done'); }
+      cb.addEventListener('change', function(){
+        saved[id] = cb.checked;
+        card.classList.toggle('done', cb.checked);
+        localStorage.setItem(key, JSON.stringify(saved));
+        updateProg();
+        updateClockAndActive();
+      });
+    });
+
+    updateProg();
+    updateClockAndActive();
+    setInterval(updateClockAndActive, 30000);
+
+    var copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(){
+        var txt = document.getElementById('polTpl').textContent;
+        function showOk(){
+          var m = document.getElementById('copiedMsg');
+          if (m) { m.style.display = 'inline'; setTimeout(function(){ m.style.display = 'none'; }, 2500); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(showOk).catch(function(){
+            var ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showOk();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showOk();
+        }
+      });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
