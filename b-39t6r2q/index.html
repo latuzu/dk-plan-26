@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bugün · 3 Ara">
-<title>Bugünün Planı · 3 Aralık (Helsingør → Noel Pazarları)</title>
+<meta name="apple-mobile-web-app-title" content="Akşam · 3 Ara">
+<title>Bu Akşam · Noel Pazarları + Magasin du Nord</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -16,11 +16,10 @@
     --line: #e2e8f0;
     --green-bg: #f0fdf4;
     --green-bd: #16a34a;
-    --pink-bd: #db2777;
-    --food-bg: #fff7ed;
-    --food-bd: #ea580c;
     --xmas-bg: #fef2f2;
     --xmas-bd: #b91c1c;
+    --shop-bg: #eff6ff;
+    --shop-bd: #1d4ed8;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -97,6 +96,7 @@
     font-weight: 700;
   }
   .nav a.nav-xmas { background: rgba(185, 28, 28, 0.65); }
+  .nav a.nav-shop { background: rgba(29, 78, 216, 0.65); }
   .nav a:active { background: rgba(255,255,255,0.28); }
 
   .wrap { max-width: 600px; margin: 0 auto; padding: 10px 12px 12px 12px; }
@@ -121,7 +121,7 @@
     padding: 9px 13px;
     margin-bottom: 9px;
   }
-  .sec-head.h-xmas { background: #991b1b; }
+  .sec-head.h-shop { background: #1e3a8a; }
   .sec-title { font-size: 15.5px; font-weight: 800; margin: 0; }
   .sec-sub { font-size: 12.2px; opacity: 0.9; margin-top: 2px; }
 
@@ -135,8 +135,8 @@
     transition: opacity 0.15s, background 0.15s, border-color 0.15s;
   }
   .card.done { opacity: 0.52; background: #f1f5f9; }
-  .card.food { border-left: 4px solid var(--food-bd); background: var(--food-bg); }
   .card.xmas { border-left: 4px solid var(--xmas-bd); background: var(--xmas-bg); }
+  .card.shop { border-left: 4px solid var(--shop-bd); background: var(--shop-bg); }
   .card.now {
     border: 2px solid #2563eb;
     box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
@@ -190,8 +190,8 @@
     white-space: nowrap;
   }
   .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
-  .price.food-p { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
   .price.xmas-p { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .price.shop-p { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
 
   .title { font-size: 15.5px; font-weight: 700; margin: 2px 0 4px 0; }
   .desc { font-size: 13.8px; color: var(--muted); margin: 0; }
@@ -215,8 +215,8 @@
     cursor: pointer;
   }
   .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
   .btn-xmas { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  .btn-shop { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 
   .footer-links {
     margin-top: 16px;
@@ -234,128 +234,130 @@
 
 <div class="topbar">
   <div class="top-row">
-    <div class="brand">🎄 Bugün · Helsingør → Noel Pazarları</div>
+    <div class="brand">🎄 Bu Akşam · Noel + Magasin</div>
     <div class="meta-right">
       <span class="clock" id="cphClock">Kopenhag: --:--</span>
-      <span class="prog-pill" id="progTxt">0/4</span>
+      <span class="prog-pill" id="progTxt">0/5</span>
     </div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
   <nav class="nav">
-    <a href="#plan">📍 Kalan Rota</a>
-    <a href="#noel" class="nav-xmas">🎄 3 Pazar</a>
-    <a href="#donus">🚇 Otele Dönüş</a>
+    <a href="#plan" class="nav-xmas">🎄 3 Pazar</a>
+    <a href="#magasin" class="nav-shop">🛍️ Magasin</a>
+    <a href="#donus">🚇 Otel</a>
   </nav>
 </div>
 
 <div class="wrap">
 
   <div class="done-strip">
-    <strong>✅ Tamamlandı:</strong> Polis tutanağı · Frederiksborg Sarayı · 400 yıllık org dinletisi! 🎉<br>
-    <strong>🎄 Akşam Planı:</strong> Helsingør yemek → aktarmasız trenle <strong>3 Noel Pazarı + Nyhavn</strong> → <code>M1</code> direkt otel! <em>(Field's AVM yarına kaldı.)</em>
+    <strong>✅ Tamamlandı:</strong> Polis · Frederiksborg + 400 yıllık org · Helsingør &amp; Madmarked! 🎉<br>
+    <strong>🎯 Akış:</strong> 20:00'ye kadar <strong>3 Noel Pazarı</strong> → 20:00–22:00 <strong>Magasin du Nord</strong> → ışıklı <strong>Nyhavn</strong> → <strong>M1 direkt otel</strong>!
   </div>
 
-  <!-- KALAN 4 ADIM -->
+  <!-- BU AKŞAMIN 5 ADIMI -->
   <section class="section" id="plan">
 
-    <div class="card" data-id="x1" data-start="905" data-end="955">
+    <div class="card xmas" data-id="e1" data-start="1080" data-end="1120">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">15:10–15:50</span>
-          <span class="dur">~40 dk</span>
+          <span class="time">18:05–18:40</span>
+          <span class="dur">35 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
-        <span class="price free">0 DKK</span>
+        <span class="price xmas-p">20:00–21:00</span>
       </div>
-      <div class="title">🚌 301 → Hillerød St. → 🚆 930R Helsingør</div>
-      <p class="desc"><strong>1) Otobüs:</strong> Karşı yönden <strong>301 (Kongens Vænge / Hillerød St. yönü)</strong> — 4 durak (~5 dk): <em>Slotsarkaderne → Frederiksgade → Østergade → <strong>Hillerød St.</strong></em><br><strong>2) Tren:</strong> Hillerød St.'den <strong>930R (Lokaltog)</strong> (her 30 dk'da bir, <strong>28 dk</strong>) → son durak <strong>Helsingør St.</strong></p>
+      <div class="title">🎄 1. Nytorv &amp; Gammeltorv (H.C. Andersen Pazarı)</div>
+      <p class="desc"><strong>Nørreport St.</strong>'den 7 dk düz yürüyüş. Masalsı ahşap kulübeler — burada 1'er sıcak <em>gløgg</em> / sıcak çikolata &amp; <em>æbleskiver</em> alıp ısınarak başlayın!</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=Frederiksborg+Castle+Hillerod&destination=Vaerftets+Madmarked+Helsingor&travelmode=transit">🚆 Canlı Helsingør Rotası</a>
+        <a class="btn btn-xmas" href="https://www.google.com/maps/dir/?api=1&origin=Norreport+Station+Copenhagen&destination=Nytorv+Copenhagen&travelmode=walking">🚶 Nørreport → Nytorv</a>
       </div>
     </div>
 
-    <div class="card food" data-id="x2" data-start="956" data-end="1035">
+    <div class="card xmas" data-id="e2" data-start="1121" data-end="1160">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">15:50–17:15</span>
-          <span class="dur">~1 sa 25 dk</span>
+          <span class="time">18:45–19:20</span>
+          <span class="dur">35 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
-        <span class="price food-p">95–150 DKK</span>
+        <span class="price xmas-p">20:00 kapanış</span>
       </div>
-      <div class="title">🏰 Kronborg Dışarıdan (0 DKK) + ⭐ Værftets Madmarked (Ana Yemek)</div>
-      <p class="desc">Kronborg 16:00'da kapandığı için içeri bilet almayın (270 DKK tasarruf!). 5–10 dk dış sur &amp; boğaz ışıklarını görüp hemen yanındaki sıcacık tersane hangarı <strong>Værftets Madmarked</strong>'da günün ana yemeğini yiyin (20:00'ye kadar açık, 15 dünya mutfağı, kart geçer, bahşiş yok, su: <em>postevand</em>).<br><strong>⏰ Hedef çıkış:</strong> <strong>17:15</strong> gibi kalkıp <strong>~17:20 RE trenine</strong> binin!</p>
+      <div class="title">🎄 2. Højbro Plads (En Süslü Noel Pazarı)</div>
+      <p class="desc">Nytorv'dan <strong>Strøget</strong> boyunca sadece 3 dk! En yoğun, en fotojenik pazar (Danimarka, Grönland &amp; Faroe el işleri, ışıklı dekorlar).</p>
       <div class="actions">
-        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Vaerftets+Madmarked+Helsingor">🍽️ Madmarked</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kronborg+Castle+Helsingor">📍 Kronborg Dış Sur</a>
+        <a class="btn btn-xmas" href="https://www.google.com/maps/dir/?api=1&origin=Nytorv+Copenhagen&destination=Hojbro+Plads+Copenhagen&travelmode=walking">🚶 3 dk Yürü</a>
       </div>
     </div>
 
-    <div class="card" data-id="x3" data-start="1036" data-end="1085">
+    <div class="card xmas" data-id="e3" data-start="1161" data-end="1195">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">17:20–18:05</span>
-          <span class="dur">~45 dk</span>
+          <span class="time">19:25–19:55</span>
+          <span class="dur">30 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
-        <span class="price free">Aktarmasız!</span>
+        <span class="price xmas-p">Stant 20:00</span>
       </div>
-      <div class="title">🚆 Helsingør St. → Nørreport St. (RE Sahil Treni)</div>
-      <p class="desc"><strong>Helsingør St.</strong>'den Kopenhag yönü <strong>RE sahil treni</strong> (15–20 dk'da bir) → <strong>aktarmasız doğrudan Nørreport St.</strong>'de inin! Noel pazarları buradan sadece 7 dk yürüyüş.</p>
+      <div class="title">⛸️ 3. Kongens Nytorv (Winter Wonderland &amp; d'Angleterre)</div>
+      <p class="desc">Højbro Plads'tan ışıklı Strøget boyunca 5 dk. Açık hava buz pisti (21:00'e kadar) + hemen karşıdaki <strong>Hotel d'Angleterre</strong>'in meşhur Noel cephesinde fotoğraf!</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=Vaerftets+Madmarked+Helsingor&destination=Norreport+Station+Copenhagen&travelmode=transit">🚆 Nørreport Canlı Rota</a>
+        <a class="btn btn-xmas" href="https://www.google.com/maps/dir/?api=1&origin=Hojbro+Plads+Copenhagen&destination=Kongens+Nytorv+Copenhagen&travelmode=walking">🚶 5 dk Yürü</a>
       </div>
     </div>
 
-    <div class="card xmas" id="noel" data-id="x4" data-start="1086" data-end="1215">
+    <div class="card shop" id="magasin" data-id="e4" data-start="1196" data-end="1305">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">18:10–20:15</span>
-          <span class="dur">~2 saat</span>
+          <span class="time">20:00–21:45</span>
+          <span class="dur">~1 sa 45 dk</span>
           <span class="live-badge is-now">ŞU AN</span>
           <span class="live-badge is-next">SIRADAKİ</span>
         </div>
-        <span class="price xmas-p">0 DKK giriş</span>
+        <span class="price shop-p">22:00'ye kadar!</span>
       </div>
-      <div class="title">🎄 Tek Yön 3 Noel Pazarı + Nyhavn Işıkları</div>
-      <p class="desc">Hiç geri dönmeden <strong>Strøget</strong> boyunca sırayla yürüyün:</p>
-      <ol class="step-list">
-        <li><strong>Nytorv &amp; Gammeltorv</strong> (<em>H.C. Andersen Noel Pazarı</em> · <strong>20:00–21:00</strong> kapanış · Nørreport'tan 7 dk) — masalsı ahşap kulübeler, <em>gløgg</em> &amp; <em>æbleskiver</em>.</li>
-        <li><strong>Højbro Plads</strong> (<em>Jul på Højbro Plads</em> · <strong>20:00</strong> kapanış · 3 dk yürüyüş) — en süslü &amp; fotojenik pazar!</li>
-        <li><strong>Kongens Nytorv</strong> (<em>Winter Wonderland</em> · stantlar <strong>20:00</strong>, buz pisti <strong>21:00</strong> · 5 dk yürüyüş) — buz pisti + <strong>Hotel d'Angleterre</strong> Noel cephesi <em>(hemen yanında <strong>Magasin du Nord</strong> da 20:00'ye kadar açık)</em>.</li>
-        <li><strong>Nyhavn</strong> (2 dk aşağısı) — ışıklı rengârenk evler &amp; kanal yürüyüşü!</li>
-      </ol>
+      <div class="title">🛍️ 4. Magasin du Nord — Kat Kat Nokta Atışı Rehber</div>
+      <p class="desc">Pazar kapanır kapanmaz tam meydandaki <strong>Magasin du Nord</strong>'a girin (Aralık Perşembe <strong>22:00'ye kadar açık</strong>!):</p>
+      <ul class="step-list">
+        <li><strong>Zemin Kat (Ground Floor — Beauty):</strong> <strong>Olaplex No. 3</strong> (250 ml ~431 DKK / 100 ml ~210–240 DKK) &amp; bakım/parfüm.</li>
+        <li><strong>3. Kat (Homeware, Kitchen &amp; Books):</strong> <strong>Microplane Classic Zester</strong> (~187–200 DKK), Danimarka mutfak/tasarım ürünleri, termos &amp; <strong>kitap/defter</strong> bölümü.</li>
+        <li><strong>1. &amp; 2. Kat (Erkek / Kadın Moda &amp; Spor):</strong> Gerekirse spor/plaj ürünleri &amp; kışlıklar.</li>
+        <li><strong>Bodrum Kat (Basement — Mad &amp; Vin):</strong> Gurme market — <em>Summerbird</em> çikolata &amp; <em>Lakrids by Bülow</em> hediyelikleri (doğrudan metroya iner!).</li>
+        <li><strong>💸 Tax-Free (300+ DKK):</strong> Kasada (veya 5. kat müşteri hizmetlerinde) pasaportla mutlaka <strong>Tax-Free</strong> iste!</li>
+      </ul>
       <div class="actions">
-        <a class="btn btn-xmas" href="https://www.google.com/maps/dir/?api=1&origin=Norreport+Station+Copenhagen&destination=Nytorv+Copenhagen&travelmode=walking">🚶 1. Nytorv</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hojbro+Plads+Copenhagen">🎄 2. Højbro Plads</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kongens+Nytorv+Copenhagen">⛸️ 3. Kongens Nytorv</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Nyhavn+Copenhagen">✨ 4. Nyhavn</a>
+        <a class="btn btn-shop" href="https://www.google.com/maps/search/?api=1&query=Magasin+du+Nord+Kongens+Nytorv+Copenhagen">📍 Magasin du Nord</a>
       </div>
     </div>
 
-  </section>
-
-  <!-- OTELE DÖNÜŞ & YARIN NOTU -->
-  <section class="section" id="donus">
-    <div class="sec-head h-xmas">
-      <div class="sec-title">🚇 Otele Dönüş (~10 dk · Aktarmasız!)</div>
-      <div class="sec-sub">Kongens Nytorv → M1 (Vestamager yönü) → 5 durak → Bella Center</div>
-    </div>
-    <div class="card">
-      <p class="desc"><strong>Nyhavn / Kongens Nytorv</strong>'dan <strong>M1 (Vestamager yönü)</strong> metrosuna binin → <em>Christianshavn → Islands Brygge → DR Byen → Sundby → <strong>Bella Center</strong></em> (100 m otel!).<br><br>
-      <strong>💡 Küçük bonus:</strong> Yarın akşamki Tango (<em>Julemilonga</em>) için gereken <strong>200 DKK nakit</strong>'i istersen Kongens Nytorv'da bir banka ATM'sinden (<code>Without Conversion / DKK</code> seçerek) aradan çıkarabilir ya da yarına bırakabilirsin. <strong>Field's AVM + defter</strong> yarına kaldı!</p>
+    <div class="card" id="donus" data-id="e5" data-start="1306" data-end="1350">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">21:45–22:20</span>
+          <span class="dur">~35 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price free">10 dk Metro</span>
+      </div>
+      <div class="title">✨ 5. Gece Işıklı Nyhavn (Ops.) → 🚇 M1 Direkt Otel</div>
+      <p class="desc">Magasin'den çıkınca 2 dk aşağısı <strong>Nyhavn</strong> kanalında sakin gece ışıkları fotoğrafı (15 dk). Ardından <strong>Kongens Nytorv</strong> metrosundan (<em>Magasin bodrum katından direkt iniliyor!</em>) <strong>M1 (Vestamager yönü)</strong> → <strong>5 durak (~10 dk) → Bella Center</strong> (otel 100 m!).<br><br>
+      <strong>💵 Minik ATM notu:</strong> İstersen meydandaki bir banka ATM'sinden (<em>Nordea / Danske Bank / Kontant</em> — <code>Without Conversion / DKK</code> seç!) yarınki Tango için <strong>200 DKK nakit</strong> çekip aradan çıkarabilirsin.</p>
       <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Nyhavn+Copenhagen">✨ Nyhavn</a>
         <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=Kongens+Nytorv+Copenhagen&destination=ibis+Styles+Copenhagen+Orestad&travelmode=transit">🚇 Otele Dön (M1)</a>
         <a class="btn" href="tel:+4582302402">📞 Otel</a>
       </div>
     </div>
+
   </section>
 
   <div class="footer-links">
@@ -369,7 +371,7 @@
 <script>
 (function(){
   try {
-    var key = 'dk_today_dec3_v5';
+    var key = 'dk_today_dec3_v6';
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#plan .card[data-id]'));
 
