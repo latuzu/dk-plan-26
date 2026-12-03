@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuma · 4 Ara">
+<title>4 Aralık Cuma · AVM · CopenHot · Tango</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --blue-bg: #eff6ff;
+    --blue-bd: #2563eb;
+    --amber-bg: #fffbeb;
+    --amber-bd: #d97706;
+    --pink-bg: #fffbfd;
+    --pink-bd: #db2777;
+    --food-bg: #fff7ed;
+    --food-bd: #ea580c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 0 48px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 9px 11px 8px 11px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .brand { font-weight: 800; font-size: 15.5px; letter-spacing: -0.2px; }
+  .meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .clock { color: #cbd5e1; }
+  .prog-pill {
+    background: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .prog-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: width 0.2s ease;
+  }
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .nav a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #f8fafc;
+    background: rgba(255,255,255,0.13);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nav a.nav-pink { background: rgba(219, 39, 119, 0.55); }
+  .nav a:active { background: rgba(255,255,255,0.28); }
+
+  .wrap { max-width: 600px; margin: 0 auto; padding: 10px 12px 12px 12px; }
+
+  .alert-strip {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber-bd);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 13.3px;
+    color: #78350f;
+  }
+
+  .mode-box {
+    background: #e2e8f0;
+    border-radius: 11px;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 11px;
+  }
+  .mode-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 800;
+    cursor: pointer;
+    background: transparent;
+    color: #334155;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .mode-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.18);
+  }
+
+  .section { scroll-margin-top: 98px; }
+  .section + .section { margin-top: 16px; }
+
+  .sec-head {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 11px;
+    padding: 9px 13px;
+    margin-bottom: 9px;
+  }
+  .sec-head.h-food { background: #9a3412; }
+  .sec-title { font-size: 15.5px; font-weight: 800; margin: 0; }
+  .sec-sub { font-size: 12.2px; opacity: 0.9; margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .card.hidden { display: none; }
+  .card.done { opacity: 0.52; background: #f1f5f9; }
+  .card.highlight { border-left: 4px solid var(--pink-bd); background: var(--pink-bg); }
+  .card.shop { border-left: 4px solid var(--blue-bd); background: var(--blue-bg); }
+  .card.food { border-left: 4px solid var(--food-bd); background: var(--food-bg); }
+  .card.now {
+    border: 2px solid #2563eb;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
+  }
+  .card.done.now { border: 1px solid var(--line); box-shadow: none; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .time-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .chk { width: 20px; height: 20px; accent-color: #16a34a; margin: 0; flex-shrink: 0; cursor: pointer; }
+  .time { font-weight: 800; font-size: 14.5px; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .dur {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .live-badge {
+    display: none;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    letter-spacing: 0.2px;
+  }
+  .card.now:not(.done) .live-badge.is-now {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+  }
+  .card.next:not(.done) .live-badge.is-next {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .price {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .price.pink-p { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
+
+  .title { font-size: 15.5px; font-weight: 700; margin: 2px 0 4px 0; }
+  .desc { font-size: 13.8px; color: var(--muted); margin: 0; }
+  .step-list { margin: 6px 0 0 0; padding-left: 18px; font-size: 13.6px; color: #334155; }
+  .step-list li { margin-bottom: 5px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .btn-pink { background: #be185d; color: #fff; border-color: #be185d; }
+  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
+
+  .footer-links {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .footer-links .btn { font-size: 12.5px; padding: 6px 9px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">🇩🇰 4 Aralık Cuma · AVM · CopenHot · Tango</div>
+    <div class="meta-right">
+      <span class="clock" id="cphClock">Kopenhag: --:--</span>
+      <span class="prog-pill" id="progTxt">0/5</span>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  <nav class="nav">
+    <a href="#plan">📍 Program</a>
+    <a href="#copenhot" class="nav-pink">♨️ CopenHot &amp; 💃</a>
+    <a href="#liste">📓 Alışveriş</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div class="alert-strip">
+    <strong>⚠️ 2 Kritik Hazırlık:</strong> <strong>1)</strong> <code>copenhot.com</code>'dan <strong>16:00</strong> seansını mutlaka ayırt (+ mayo/terlik)! &nbsp;<strong>2)</strong> Tango için <strong>200 DKK nakit</strong> (100 DKK/kişi).<br>
+    <strong>🎫 Ulaşım 0 DKK:</strong> <em>City Pass Large (48h)</em> tüm Cuma + Cumartesi 07:00 CPH dönüşüne kadar geçerli!
+  </div>
+
+  <!-- SABAH MOD SEÇİCİ -->
+  <div class="mode-box" role="tablist" aria-label="Sabah Programı Seçimi">
+    <button type="button" class="mode-btn active" data-mode="a">A) Kısa Roskilde + AVM</button>
+    <button type="button" class="mode-btn" data-mode="b">B) Rahat AVM + Defter</button>
+  </div>
+
+  <!-- CUMA PROGRAMI -->
+  <section class="section" id="plan">
+
+    <!-- MOD A SABAH -->
+    <div class="card" data-mode-only="a" data-id="a1" data-start="570" data-end="785">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">09:30–13:05</span>
+          <span class="dur">~3,5 sa</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">80–120 DKK</span>
+      </div>
+      <div class="title">🛶 Kısa Roskilde (Tek Durak Seç!) + Café Knarr</div>
+      <p class="desc">09:30 otelden çık → M1 (<em>Vestamager</em> 1 durak) → <strong>Ørestad St.</strong> → DSB → <strong>København H</strong> → Bölgesel tren (20 dk) → <strong>Roskilde</strong> (~10:20).<br>AVM'ye rahat yetişmek için <strong>tek durak seç</strong>: ya <strong>Viking Gemi Müzesi</strong> (120 DKK, 10:00–16:00) + fiyortta <strong>Café Knarr</strong> (100–155 DKK), ya <strong>UNESCO Katedral</strong> (80 DKK) + <em>Algade</em> fırın. <strong>12:45 treniyle</strong> Kopenhag'a dön!</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Viking+Ship+Museum+Roskilde&travelmode=transit">🚆 Roskilde Rota</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Roskilde+Cathedral">⛪ Katedral</a>
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Knarr+Roskilde">🍽️ Café Knarr</a>
+      </div>
+    </div>
+
+    <div class="card shop" data-mode-only="a" data-id="a2" data-start="790" data-end="910">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">13:15–15:10</span>
+          <span class="dur">~2 saat</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">Field's AVM</span>
+      </div>
+      <div class="title">🛍️ Field's AVM (Defter + Matas + ECCO) → Poşetleri Otele Bırak</div>
+      <p class="desc">København H'den DSB 1 durak → <strong>Ørestad St. (Field's AVM)</strong>! <strong>Bog &amp; idé (Plan 0)</strong> Leuchtturm1917 + <strong>Matas</strong> (Möller's Omega-3 / Olaplex) + <strong>ECCO</strong> (≤1.000 DKK varsa) + gerekirse <strong>mayo/terlik</strong>. Çıkışta 1 durak M1 (2 dk) otele poşetleri bırakıp <strong>15:15'te CopenHot'a çık!</strong></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Bog+og+ide+Fields+Copenhagen">📓 Bog &amp; idé</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fields+Copenhagen+Orestad">📍 Field's AVM</a>
+      </div>
+    </div>
+
+    <!-- MOD B SABAH -->
+    <div class="card shop hidden" data-mode-only="b" data-id="b1" data-start="600" data-end="765">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">10:00–12:45</span>
+          <span class="dur">2 sa 45 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">10:00 açılış</span>
+      </div>
+      <div class="title">🛍️ Field's AVM Rahat Tur → Poşetleri Otele Bırak (2 dk!)</div>
+      <p class="desc">Roskilde'siz sıfır koşuşturma! 1 durak M1 (<em>Vestamager</em>) → <strong>Ørestad St. (Field's AVM)</strong>. <strong>Bog &amp; idé (Plan 0)</strong> Leuchtturm1917 + <strong>Matas</strong> (Omega-3 &amp; Olaplex) + <strong>ECCO</strong> + gerekirse <strong>mayo/terlik</strong>. Poşetleri 2 dk'da otele bırakıp merkeze çıkın!</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Bog+og+ide+Fields+Copenhagen">📓 Bog &amp; idé</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fields+Copenhagen+Orestad">📍 Field's AVM</a>
+      </div>
+    </div>
+
+    <div class="card shop hidden" data-mode-only="b" data-id="b2" data-start="780" data-end="915">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">13:00–15:15</span>
+          <span class="dur">2 sa 15 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price">Merkez Defter</span>
+      </div>
+      <div class="title">📓 Merkez Defter Turu (Stelling + Etiket Paper / Area Store) + Öğle</div>
+      <p class="desc"><strong>Stelling Papir &amp; Penne</strong> (Store Kirkestræde 1 · Cuma 10–19: Leuchtturm1917 tam seri) + <strong>Hobonichi 52g</strong> için <strong>Etiket Paper</strong> (Amagerbrogade 7 · 11:00–17:30) veya <strong>Area Store</strong> (Store Kongensgade 40H). Çantada mayonuz hazırsa direkt <strong>Christianshavn / Kongens Nytorv → CopenHot</strong>'a geçebilirsiniz!</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Stelling+Papir+og+Penne+Store+Kirkestraede+1+Copenhagen">📓 Stelling</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Etiket+Paper+Amagerbrogade+7+Copenhagen">📓 Etiket Paper</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Area+Store+Store+Kongensgade+40H+Copenhagen">📓 Area Store</a>
+      </div>
+    </div>
+
+    <!-- ORTAK AKŞAMÜSTÜ & GECE -->
+    <div class="card highlight" id="copenhot" data-id="c3" data-start="920" data-end="1055">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">16:00–17:30</span>
+          <span class="dur">1,5 saat</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price pink-p">~350 DKK/kişi</span>
+      </div>
+      <div class="title">♨️ CopenHot — Odun Ateşli Açık Hava Jakuzisi &amp; Sauna</div>
+      <p class="desc"><strong>Refshalevej 195 (Refshaleøen).</strong> 3°C havada deniz kenarında <strong>40°C odun ateşli jakuzi + sauna + soğuk dalış</strong>! <em>(HotDays paylaşımlı ~350 DKK/kişi veya özel jakuzi 1.300 DKK; havlu &amp; sıcak soyunma odası dahil — mayo &amp; terlik götürün!)</em><br><strong>🚌 Ulaşım (15:15 çıkış · 0 DKK):</strong> M1 → <strong>Christianshavn</strong> → <strong>2A otobüsü</strong> son durak <strong>Refshaleøen</strong> (+10 dk yürüyüş) <em>veya</em> Nyhavn'dan <strong>991/992 Harbour Bus</strong> → <strong>Refshaleøen</strong>.</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="https://www.copenhot.com/">🎟️ CopenHot Rezervasyon</a>
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=CopenHot+Refshalevej+195+Copenhagen&travelmode=transit">🚌 CopenHot Rota</a>
+      </div>
+    </div>
+
+    <div class="card" data-id="c4" data-start="1060" data-end="1155">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">17:45–19:20</span>
+          <span class="dur">1 sa 35 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price free">0 DKK</span>
+      </div>
+      <div class="title">🧳 Otelde Kurulanma, Valiz &amp; Blender Paketleme + Hızlı Yemek</div>
+      <p class="desc"><strong>Proshop blenderı + valizleri yerleştir (max 20 kg limit!)</strong>, dans kıyafetlerini ve tango ayakkabılarını giy. Hızlı yemek için 1 durak <strong>Field's Food Lounge</strong> (90–140 DKK) veya 6A üstünde <strong>Nørrebro / Poulette</strong> (çıtır tavuk sandviç 95–115 DKK). <strong>19:20'de otelden çık!</strong></p>
+      <div class="actions">
+        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Poulette+Norrebro+Copenhagen">🍗 Poulette (6A üstü)</a>
+      </div>
+    </div>
+
+    <div class="card highlight" data-id="c5" data-start="1160" data-end="1370">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="time">20:00–22:45</span>
+          <span class="dur">2 sa 45 dk</span>
+          <span class="live-badge is-now">ŞU AN</span>
+          <span class="live-badge is-next">SIRADAKİ</span>
+        </div>
+        <span class="price pink-p">100 DKK NAKİT</span>
+      </div>
+      <div class="title">💃 Final Gecesi: Julemilonga (Dansekapellet)</div>
+      <p class="desc"><strong>Kuppelsalen i Dansekapellet (Bispebjerg Torv 1).</strong> 19:20 çıkış → M1 → <strong>Nørreport</strong> → <strong>6A otobüsü</strong> doğrudan kapıda! <strong>100 DKK/kişi nakit (toplam 200 DKK)</strong> — <strong>sınırsız gløgg &amp; æbleskiver</strong> girişe dahil. 22:45 çıkış → <strong>~23:25 otel</strong>.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&travelmode=transit">🚌 6A Canlı Rota</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ALIŞVERİŞ & CUMARTESİ NOTU -->
+  <section class="section" id="liste">
+    <div class="sec-head">
+      <div class="sec-title">📓 Defter &amp; %40+ Alışveriş Kısa Listesi</div>
+      <div class="sec-sub">Field's 20:00'ye kadar · 300+ DKK mağazada kasada mutlaka Tax-Free iste</div>
+    </div>
+    <div class="card">
+      <ul class="step-list">
+        <li><strong>📓 Field's · Bog &amp; idé (Plan 0):</strong> <strong>Leuchtturm1917 A5 Classic 80g</strong> (190–220 DKK, %48–56)</li>
+        <li><strong>📓 Merkez Defter:</strong> <strong>Stelling Papir &amp; Penne</strong> (Cuma 10–19) → Leuchtturm1917 tam seri · <strong>Etiket Paper</strong> (11:00–17:30) &amp; <strong>Area Store</strong> → <strong>Hobonichi 52g</strong> (359–489 DKK)</li>
+        <li><strong>Field's · Matas:</strong> Möller's Omega-3 150 kapsül (140–175 DKK) · Olaplex No. 3 (210–240 DKK)</li>
+        <li><strong>Field's · ECCO:</strong> BIOM 2.2 GTX 45 no <em>(sadece ≤1.000 DKK indirimliyse)</em></li>
+        <li><strong>Cumartesi CPH Sabahı (07:00 çıkış → 11:30 uçuşu):</strong> M1 → Christianshavn → M2 → <strong>CPH Terminal 3</strong> (Large 48h geçerli!). Tax-Free fişlerini <strong>bagaj teslimden ÖNCE</strong> damgalat; Duty-Free'de <strong>Hendrick's Gin 1L</strong> (349 DKK, %40).</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer-links">
+    <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
+    <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
+    <a class="btn" href="../p-94k7m2x/">📖 4 Günlük Rehber</a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  try {
+    var key = 'dk_fri_dec4_v1';
+    var modeKey = 'dk_fri_dec4_mode_v1';
+    var saved = JSON.parse(localStorage.getItem(key) || '{}');
+    var currentMode = localStorage.getItem(modeKey) || 'a';
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('#plan .card[data-id]'));
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+
+    function visibleCards(){
+      return allCards.filter(function(c){ return !c.classList.contains('hidden'); });
+    }
+
+    function applyMode(mode){
+      currentMode = mode;
+      localStorage.setItem(modeKey, mode);
+      modeBtns.forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+      });
+      allCards.forEach(function(c){
+        var only = c.getAttribute('data-mode-only');
+        if (!only) {
+          c.classList.remove('hidden');
+        } else {
+          c.classList.toggle('hidden', only !== mode);
+        }
+      });
+      updateProg();
+      updateClockAndActive();
+    }
+
+    function updateProg(){
+      var cards = visibleCards();
+      var total = cards.length, done = 0;
+      cards.forEach(function(c){ if (c.querySelector('.chk').checked) done++; });
+      var txt = document.getElementById('progTxt');
+      var fill = document.getElementById('progFill');
+      if (txt) txt.textContent = done + '/' + total;
+      if (fill) fill.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
+    }
+
+    function updateClockAndActive(){
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString('tr-TR', {
+        timeZone: 'Europe/Copenhagen',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      var el = document.getElementById('cphClock');
+      if (el) el.textContent = 'Kopenhag: ' + timeStr;
+
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Copenhagen',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(now);
+      var map = {};
+      parts.forEach(function(p){ map[p.type] = p.value; });
+      var dateStr = map.year + '-' + map.month + '-' + map.day;
+      var mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+
+      var cards = visibleCards();
+      allCards.forEach(function(c){ c.classList.remove('now', 'next'); });
+      if (dateStr === '2026-12-04') {
+        var foundNow = false;
+        cards.forEach(function(c){
+          var s = parseInt(c.getAttribute('data-start'), 10);
+          var e = parseInt(c.getAttribute('data-end'), 10);
+          if (!c.classList.contains('done') && mins >= s && mins <= e) {
+            c.classList.add('now');
+            foundNow = true;
+          }
+        });
+        if (!foundNow) {
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            var e = parseInt(c.getAttribute('data-end'), 10);
+            if (!c.classList.contains('done') && mins < e) {
+              c.classList.add('next');
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    modeBtns.forEach(function(b){
+      b.addEventListener('click', function(){ applyMode(b.getAttribute('data-mode')); });
+    });
+
+    allCards.forEach(function(card){
+      var id = card.getAttribute('data-id');
+      var cb = card.querySelector('.chk');
+      if (!cb) return;
+      if (saved[id]) { cb.checked = true; card.classList.add('done'); }
+      cb.addEventListener('change', function(){
+        saved[id] = cb.checked;
+        card.classList.toggle('done', cb.checked);
+        localStorage.setItem(key, JSON.stringify(saved));
+        updateProg();
+        updateClockAndActive();
+      });
+    });
+
+    applyMode(currentMode);
+    setInterval(updateClockAndActive, 30000);
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
