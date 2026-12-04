@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuma · 4 Ara">
-<title>4 Aralık Cuma · Final Plan (Viking · Defter · AVM · CopenHot · Tango)</title>
+<meta name="apple-mobile-web-app-title" content="Field's AVM · Cuma">
+<title>Field's AVM Gezi Planı · 4 Aralık Cuma</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -16,14 +16,16 @@
     --line: #e2e8f0;
     --blue-bg: #eff6ff;
     --blue-bd: #2563eb;
-    --amber-bg: #fffbeb;
-    --amber-bd: #d97706;
-    --pink-bg: #fffbfd;
-    --pink-bd: #db2777;
     --green-bg: #f0fdf4;
     --green-bd: #16a34a;
+    --pink-bg: #fffbfd;
+    --pink-bd: #db2777;
+    --amber-bg: #fffbeb;
+    --amber-bd: #d97706;
     --red-bg: #fef2f2;
     --red-bd: #dc2626;
+    --purple-bg: #faf5ff;
+    --purple-bd: #9333ea;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -96,23 +98,23 @@
     background: rgba(255,255,255,0.13);
     border-radius: 8px;
     padding: 6px 3px;
-    font-size: 11.5px;
+    font-size: 11.4px;
     font-weight: 700;
   }
+  .nav a.nav-blue { background: rgba(37, 99, 235, 0.62); }
   .nav a.nav-pink { background: rgba(219, 39, 119, 0.55); }
-  .nav a.nav-shop { background: rgba(37, 99, 235, 0.6); }
   .nav a:active { background: rgba(255,255,255,0.28); }
 
   .wrap { max-width: 620px; margin: 0 auto; padding: 10px 12px 12px 12px; }
 
-  .alert-strip {
-    background: var(--amber-bg);
-    border-left: 4px solid var(--amber-bd);
+  .done-strip {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green-bd);
     border-radius: 10px;
     padding: 8px 11px;
     margin-bottom: 10px;
     font-size: 13.1px;
-    color: #78350f;
+    color: #14532d;
   }
 
   .section { scroll-margin-top: 98px; }
@@ -126,8 +128,23 @@
     margin-bottom: 9px;
   }
   .sec-head.h-blue { background: #1e3a8a; }
-  .sec-title { font-size: 15.5px; font-weight: 800; margin: 0; }
-  .sec-sub { font-size: 12.2px; opacity: 0.9; margin-top: 2px; }
+  .sec-head.h-purple { background: #6b21a8; }
+  .sec-head.h-pink { background: #9d174d; }
+  .sec-title { font-size: 15.3px; font-weight: 800; margin: 0; }
+  .sec-sub { font-size: 12.1px; opacity: 0.92; margin-top: 2px; }
+
+  .floor-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin: 6px 0 8px 0;
+  }
+  .ft-p1 { background: #ede9fe; color: #5b21b6; }
+  .ft-p0 { background: #dbeafe; color: #1e40af; }
 
   .card {
     background: var(--card);
@@ -136,18 +153,14 @@
     padding: 12px 13px;
     margin-bottom: 9px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
-    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    transition: opacity 0.15s, background 0.15s;
   }
-  .card.done { opacity: 0.52; background: #f1f5f9; }
+  .card.done { opacity: 0.5; background: #f1f5f9; }
+  .card.biz { border-left: 4px solid var(--blue-bd); background: #f8fbff; }
+  .card.gift { border-left: 4px solid var(--purple-bd); background: var(--purple-bg); }
+  .card.both { border-left: 4px solid var(--green-bd); background: var(--green-bg); }
   .card.highlight { border-left: 4px solid var(--pink-bd); background: var(--pink-bg); }
-  .card.shop { border-left: 4px solid var(--blue-bd); background: var(--blue-bg); }
   .card.warn { border-left: 4px solid var(--red-bd); background: var(--red-bg); }
-  .card.good { border-left: 4px solid var(--green-bd); background: var(--green-bg); }
-  .card.now {
-    border: 2px solid #2563eb;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
-  }
-  .card.done.now { border: 1px solid var(--line); box-shadow: none; }
 
   .card-top {
     display: flex;
@@ -158,49 +171,41 @@
   }
   .time-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .chk { width: 20px; height: 20px; accent-color: #16a34a; margin: 0; flex-shrink: 0; cursor: pointer; }
-  .time { font-weight: 800; font-size: 14.4px; color: #0f172a; font-variant-numeric: tabular-nums; }
-  .dur {
-    font-size: 11.4px;
+  .store-name { font-weight: 800; font-size: 15px; color: #0f172a; }
+  .loc-pill {
+    font-size: 11.3px;
     font-weight: 700;
     color: #334155;
     background: #e2e8f0;
     padding: 2px 7px;
     border-radius: 99px;
   }
-  .live-badge {
-    display: none;
-    font-size: 11px;
+  .badge-type {
+    font-size: 11.4px;
     font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 99px;
-    letter-spacing: 0.2px;
-  }
-  .card.now:not(.done) .live-badge.is-now {
-    display: inline-block;
-    background: #2563eb;
-    color: #fff;
-  }
-  .card.next:not(.done) .live-badge.is-next {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-  .price {
-    font-size: 12px;
-    font-weight: 800;
-    color: #0f172a;
-    background: #fef3c7;
-    border: 1px solid #fcd34d;
     padding: 2px 8px;
     border-radius: 99px;
     white-space: nowrap;
   }
-  .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
-  .price.pink-p { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
-  .price.red-p { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .bt-biz { background: #dbeafe; color: #1e40af; }
+  .bt-gift { background: #f3e8ff; color: #6b21a8; }
+  .bt-both { background: #dcfce7; color: #166534; }
+  .bt-pink { background: #fce7f3; color: #9d174d; }
+  .bt-red { background: #fee2e2; color: #991b1b; }
 
-  .title { font-size: 15.2px; font-weight: 700; margin: 2px 0 4px 0; }
   .desc { font-size: 13.6px; color: var(--muted); margin: 0; }
+  .ilist { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.5px; color: #1e293b; }
+  .ilist li { margin-bottom: 5px; }
+  .limit {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 11.8px;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .tr-ref { color: #64748b; font-size: 12.4px; }
 
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
   .btn {
@@ -220,59 +225,6 @@
   }
   .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
   .btn-pink { background: #be185d; color: #fff; border-color: #be185d; }
-  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
-  .btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-
-  .ptable {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    font-size: 12.8px;
-  }
-  .ptable th {
-    text-align: left;
-    font-size: 11.4px;
-    color: #475569;
-    border-bottom: 2px solid #cbd5e1;
-    padding: 5px 4px;
-  }
-  .ptable td {
-    padding: 7px 4px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-  .ptable tr:last-child td { border-bottom: none; }
-  .tag-ok {
-    display: inline-block;
-    background: #dcfce7;
-    color: #166534;
-    font-weight: 800;
-    font-size: 11.3px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .tag-no {
-    display: inline-block;
-    background: #fee2e2;
-    color: #991b1b;
-    font-weight: 800;
-    font-size: 11.3px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .tag-mid {
-    display: inline-block;
-    background: #fef3c7;
-    color: #92400e;
-    font-weight: 800;
-    font-size: 11.3px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .subnote { display: block; font-size: 11.8px; color: #64748b; margin-top: 2px; }
 
   .calc-box {
     background: #0f172a;
@@ -337,446 +289,246 @@
 
 <div class="topbar">
   <div class="top-row">
-    <div class="brand">🇩🇰 Bugün · 4 Aralık Cuma (Final)</div>
+    <div class="brand">🛍️ Field's AVM · Cuma Gezi Planı</div>
     <div class="meta-right">
       <span class="clock" id="cphClock">Kopenhag: --:--</span>
-      <span class="prog-pill" id="progTxt">0/6</span>
+      <span class="prog-pill" id="progTxt">0/8</span>
     </div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
   <nav class="nav">
-    <a href="#plan">📍 6 Adım</a>
-    <a href="#alisveris" class="nav-shop">🛍️ Fiyat/Kâr</a>
-    <a href="#copenhot" class="nav-pink">♨️ &amp; 💃</a>
+    <a href="#avm" class="nav-blue">🛍️ Mağazalar</a>
+    <a href="#hesapla">🧮 Kâr Hesap</a>
+    <a href="#sonrasi" class="nav-pink">♨️ &amp; 💃</a>
     <a href="#cumartesi">✈️ Cmt</a>
   </nav>
 </div>
 
 <div class="wrap">
 
-  <div class="alert-strip">
-    <strong>⚠️ 2 Kritik Kontrol:</strong> <strong>1)</strong> <code>copenhot.com</code> <strong>16:00</strong> seansı + mayo/terlik! &nbsp;<strong>2)</strong> Tango için <strong>200 DKK nakit</strong> (banka ATM'den <code>Without Conversion / DKK</code>).<br>
-    <strong>🎫 Ulaşım 0 DKK:</strong> <em>City Pass Large (48h)</em> bugün + yarın 07:00 CPH dönüşüne kadar geçerli!
+  <div class="done-strip">
+    <strong>✅ Tamamlandı:</strong> Roskilde Katedrali · Viking Gemi Müzesi · 7-Eleven sandviç!<br>
+    <strong>🎯 Hedef (`13:15–15:05`, ~1 sa 50 dk):</strong> Önce <strong>Plan 1</strong> (üst kat), sonra <strong>Plan 0</strong> (alt kat) — soğuk peynirler bozulmasın diye <strong>Bilka en sonda</strong>! <em>(300+ DKK mağazada kasada mutlaka Tax-Free iste!)</em>
   </div>
 
-  <!-- 6 ADIMLIK FİNAL CUMA ROTASI -->
-  <section class="section" id="plan">
-
-    <div class="card" data-id="s1" data-start="540" data-end="725">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">09:00–12:05</span>
-          <span class="dur">~3 saat</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
-        </div>
-        <span class="price">120 DKK/kişi</span>
-      </div>
-      <div class="title">1. 🛶 Viking Gemi Müzesi (Roskilde)</div>
-      <p class="desc"><strong>09:00</strong> otelden çık → M1 (<em>Vestamager</em> 1 durak) → <strong>Ørestad St.</strong> → DSB → <strong>København H</strong> → Bölgesel tren (20 dk) → <strong>Roskilde St.</strong> (~09:45). 15 dk yürüyüş <em>(yolda UNESCO Katedral dışarıdan 0 DKK!)</em> → tam <strong>10:00 açılışta</strong> giriş! 1.000 yıllık 5 gerçek Viking gemisi + fiyort (10:00–11:25; kahve istersen <strong>Café Knarr</strong>). <strong>11:45 treniyle</strong> dön → <strong>12:05 København H!</strong></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Viking+Ship+Museum+Roskilde&travelmode=transit">🚆 Viking Müzesi Rota</a>
-        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Cafe+Knarr+Roskilde">☕ Café Knarr</a>
-      </div>
+  <!-- FIELD'S AVM KAT KAT GEZİ PLANI -->
+  <section class="section" id="avm">
+    <div class="sec-head h-blue">
+      <div class="sec-title">🛍️ Field's AVM Kat Kat Gezi Rotası (Sıfır Geri Dönüş)</div>
+      <div class="sec-sub">1 DKK ≈ 7,50 TL · Alınanlara tik atın · 15:05'te çıkıp 2 dk M1 ile otele bırak!</div>
     </div>
 
-    <div class="card shop" data-id="s2" data-start="730" data-end="790">
+    <div class="floor-tag ft-p1">⬆️ BÖLÜM 1 · PLAN 1 (ÜST KAT — 13:15–14:00)</div>
+
+    <div class="card biz" data-id="m1">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">12:15–13:05</span>
-          <span class="dur">50 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="store-name">1. 👟 Skoringen &amp; ECCO</span>
+          <span class="loc-pill">Plan 1 · H&amp;M karşısı</span>
         </div>
-        <span class="price">M Uç &amp; Tomoe River</span>
+        <span class="badge-type bt-biz">Kendimize</span>
       </div>
-      <div class="title">2. 🖋️ Stelling (Dolmakalem) + 📓 Area Store (Tomoe River Defter)</div>
-      <p class="desc">Hazır <strong>København H</strong>'deyken sıfır sapmayla: <strong>M3/M4 (Østerport yönü, 2 durak / 3 dk) → Gammel Strand</strong>!<br>
-      • <strong>12:15–12:40 Stelling Papir &amp; Penne</strong> (<em>Store Kirkestræde 1</em>, 2 dk · Cuma 10–19): <strong>TWSBI Eco (M)</strong> #1, yoksa <strong>LAMY AL-Star (M)</strong> veya <strong>Platinum Plaisir (05/M)</strong>!<br>
-      • <strong>12:45–13:05 Area Store</strong> (<em>Store Kongensgade 40H</em>, 6 dk yürüyüş · Cuma <strong>11:00–18:00</strong>): <strong>Hobonichi A5 Plain/Graph 52g Tomoe River (145–165 DKK!)</strong> &amp; Weeks/HON!<br>
-      • Çıkışta 4 dk yürü → <strong>Kongens Nytorv M1 (Vestamager, 6 durak / 12 dk) → Ørestad St. (Field's AVM)!</strong></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=Kobenhavn+H&destination=Stelling+Papir+og+Penne+Store+Kirkestraede+1+Copenhagen&travelmode=transit">🖋️ 1. Stelling</a>
-        <a class="btn btn-blue" href="https://www.google.com/maps/dir/?api=1&origin=Stelling+Papir+og+Penne+Store+Kirkestraede+1+Copenhagen&destination=Area+Store+Store+Kongensgade+40H+Copenhagen&travelmode=walking">📓 2. Area Store (6 dk)</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Etiket+Paper+Amagerbrogade+7+Copenhagen">📓 Yedek: Etiket Paper</a>
-      </div>
+      <p class="desc">Serdar'ın <strong>45 numara 4 mevsim günlük Gore-Tex</strong> ayakkabısı (koşu ayakkabısı gibi durmayan şık &amp; konforlu modeller):</p>
+      <ul class="ilist">
+        <li><strong>⭐ ECCO Street 720 GTX</strong> (düz şık deri, 360° GTX Surround): DK <code>699–1.399 DKK</code> <span class="tr-ref">(TR 10.990–12.990 TL)</span> → <span class="limit">≤ 1.150 DKK alınır</span></li>
+        <li><strong>⭐ ECCO BIOM 2.2 GTX</strong> (en konforlu yürüyüş tabanı): DK <code>750–1.399 DKK</code> <span class="tr-ref">(TR 10.990–12.990 TL)</span> → <span class="limit">≤ 1.150 DKK alınır</span></li>
+        <li><strong>ECCO Soft 7 GTX</strong> (klasik düz deri): DK <code>1.199–1.400 DKK</code> <span class="tr-ref">(TR 7.500–10.500 TL)</span> → indirimde <span class="limit">≤ 950 DKK</span> ise</li>
+        <li><em>Not:</em> Yanınızdaki <strong>H&amp;M</strong>'den gerekirse 16:00 jakuzi için <strong>mayo/terlik</strong> de 5 dk'da bakılabilir.</li>
+      </ul>
     </div>
 
-    <div class="card shop" data-id="s3" data-start="795" data-end="915">
+    <div class="card gift" data-id="m2">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">13:20–15:05</span>
-          <span class="dur">1 sa 45 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="store-name">2. 🎁 Søstrene Grene</span>
+          <span class="loc-pill">Plan 1 · Fashion Quarter</span>
         </div>
-        <span class="price">Field's AVM</span>
+        <span class="badge-type bt-gift">Eşe Dosta</span>
       </div>
-      <div class="title">3. 🛍️ Field's AVM (45 No GTX · Peynir · Hediye · Bakım) → Otele Bırak</div>
-      <p class="desc"><strong>ECCO / Skoringen / Sport 24</strong> (45 no 4 mevsim GTX ayakkabı) · <strong>Bilka OneStop</strong> (peynir &amp; çikolata) · <strong>Søstrene Grene &amp; Normal</strong> (hediye) · <strong>Matas</strong> (Omega-3/Olaplex) · gerekirse <strong>mayo/terlik</strong> &amp; hızlı atıştırma!<br>
-      <strong>15:05</strong> çık → <strong>M1 (Vanløse, 1 durak / 2 dk) → Otele</strong> tüm poşetleri + peynirleri bırak, mayoyu al!</p>
-      <div class="actions">
-        <a class="btn btn-blue" href="#alisveris">📊 Fiyat &amp; Kâr Tablosu</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fields+Copenhagen+Orestad">📍 Field's AVM</a>
-      </div>
+      <p class="desc">Danimarka'nın en sevilen İskandinav tasarım hediyelik mağazası — hem çok estetik hem uygun fiyatlı:</p>
+      <ul class="ilist">
+        <li><strong>Harman bitki/Noel çayları &amp; baharat kutuları:</strong> <code>20–45 DKK</code> <span class="tr-ref">(~150–340 TL · hafif &amp; kırılmaz!)</span></li>
+        <li><strong>İskandinav seramik kupalar, mumluklar, kokulu mumlar, bez çantalar:</strong> <code>25–75 DKK</code> <span class="tr-ref">(~190–560 TL)</span></li>
+        <li><strong>Küçük ahşap/Noel dekor süsleri:</strong> <code>15–50 DKK</code></li>
+      </ul>
     </div>
 
-    <div class="card highlight" id="copenhot" data-id="s4" data-start="920" data-end="1055">
+    <div class="floor-tag ft-p0">⬇️ BÖLÜM 2 · PLAN 0 (ALT KAT — 14:00–15:05)</div>
+
+    <div class="card biz" data-id="m3">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">16:00–17:30</span>
-          <span class="dur">1,5 saat</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="store-name">3. 👟 Sport 24</span>
+          <span class="loc-pill">Plan 0 · Metro girişi yanı</span>
         </div>
-        <span class="price pink-p">~350 DKK/kişi</span>
+        <span class="badge-type bt-biz">Kendimize</span>
       </div>
-      <div class="title">4. ♨️ CopenHot — Odun Ateşli Açık Hava Jakuzisi &amp; Sauna</div>
-      <p class="desc"><strong>Refshalevej 195 (Refshaleøen).</strong> 3°C havada <strong>40°C odun ateşli jakuzi + sauna + soğuk dalış</strong>! <em>(HotDays ~350 DKK/kişi veya özel jakuzi 1.300 DKK; havlu &amp; sıcak soyunma odası dahil — mayo &amp; terlik götürün!)</em><br>
-      <strong>🚌 Ulaşım (15:20 otelden çıkış · 0 DKK):</strong> M1 (<em>Vanløse</em>, 4 durak) → <strong>Christianshavn St.</strong> → <strong>2A otobüsü</strong> son durak <strong>Refshaleøen</strong> (+10 dk yürüyüş). <em>(Area Store'da Tomoe River bulamadıysan Christianshavn'da 7 dk yürüyüşte <strong>Etiket Paper</strong> 17:30'a kadar açık!)</em></p>
-      <div class="actions">
-        <a class="btn btn-pink" href="https://www.copenhot.com/">🎟️ CopenHot Rezervasyon</a>
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=CopenHot+Refshalevej+195+Copenhagen&travelmode=transit">🚌 CopenHot Rota</a>
-      </div>
+      <p class="desc">Skoringen/ECCO'da içinize sinen 45 no çıkmazsa ikinci ayakkabı durağı (+ mayo/terlik):</p>
+      <ul class="ilist">
+        <li><strong>⭐ On Cloud 5 / Cloud 6 Waterproof</strong> (bulut konforu, sade şehir stili): DK <code>1.200–1.500 DKK</code> <span class="tr-ref">(TR 11.500–14.750+ TL)</span> → <span class="limit">≤ 1.450 DKK (TF %30–40!)</span></li>
+        <li><strong>Salomon XT-6 / X Ultra GTX:</strong> DK <code>1.300–1.650 DKK</code> <span class="tr-ref">(TR 8.500–14.999 TL)</span> → <span class="limit">XT-6 ≤1.600 · X Ultra ≤1.150</span></li>
+      </ul>
     </div>
 
-    <div class="card" data-id="s5" data-start="1060" data-end="1155">
+    <div class="card biz" data-id="m4">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">17:45–19:20</span>
-          <span class="dur">1 sa 35 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="store-name">4. 📓 Bog &amp; idé</span>
+          <span class="loc-pill">Plan 0 · Apotek yanı</span>
         </div>
-        <span class="price free">0 DKK</span>
+        <span class="badge-type bt-biz">Kendimize</span>
       </div>
-      <div class="title">5. 🧳 Otelde Valiz &amp; Blender Paketleme (20 kg) + Hızlı Yemek</div>
-      <p class="desc"><strong>Blender + peynir + ayakkabı valiz yerleşimi (max 20 kg!)</strong> — yumuşak/küflü peynirler mutlaka kayıtlı valize! Dans kıyafeti/ayakkabısı giy; hızlı yemek için <strong>Field's Food Lounge</strong> (90–140 DKK) veya 6A üstünde <strong>Nørrebro / Poulette</strong> (95–115 DKK). <strong>19:20'de otelden çık!</strong></p>
-      <div class="actions">
-        <a class="btn btn-food" href="https://www.google.com/maps/search/?api=1&query=Poulette+Norrebro+Copenhagen">🍗 Poulette</a>
-      </div>
+      <ul class="ilist">
+        <li><strong>Leuchtturm1917 A5 Classic 80g Defter:</strong> DK <code>190–220 DKK</code> <span class="tr-ref">(~1.500 TL · TR 2.800–3.200 TL)</span> → <span class="limit">≤ 240 DKK (%48–56 kâr)</span></li>
+      </ul>
     </div>
 
-    <div class="card highlight" data-id="s6" data-start="1160" data-end="1370">
+    <div class="card both" data-id="m5">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">20:00–22:45</span>
-          <span class="dur">2 sa 45 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="store-name">5. 🍳 Imerco</span>
+          <span class="loc-pill">Plan 0 · Panduro yanı</span>
         </div>
-        <span class="price pink-p">100 DKK NAKİT</span>
+        <span class="badge-type bt-both">Biz + Hediye</span>
       </div>
-      <div class="title">6. 💃 Final Gecesi: Julemilonga (Dansekapellet)</div>
-      <p class="desc"><strong>Kuppelsalen i Dansekapellet (Bispebjerg Torv 1).</strong> 19:20 çıkış → M1 → <strong>Nørreport</strong> → <strong>6A otobüsü</strong> kapıda! <strong>100 DKK/kişi nakit (200 DKK)</strong> — <strong>sınırsız gløgg &amp; æbleskiver</strong> dahil. 22:45 çıkış → <strong>~23:25 otel</strong>.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&travelmode=transit">🚌 6A Canlı Rota</a>
+      <ul class="ilist">
+        <li><strong>⭐ Microplane Classic Zester (Efsane rende):</strong> DK <code>187–200 DKK</code> <span class="tr-ref">(~1.450 TL · TR ~3.000 TL)</span> → <span class="limit">≤ 215 DKK (%45–54 kâr)</span></li>
+        <li><strong>Şık Danimarka ev hediyesi isterseniz:</strong> <em>Kay Bojesen</em> ahşap figürler, <em>Georg Jensen</em> / <em>Rosendahl</em> Noel süsleri &amp; servis parçaları.</li>
+      </ul>
+    </div>
+
+    <div class="card biz" data-id="m6">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="store-name">6. 🧴 Matas (Bakım &amp; Sağlık)</span>
+          <span class="loc-pill">Plan 0 · Bilka girişi yakını</span>
+        </div>
+        <span class="badge-type bt-biz">Kendimize</span>
       </div>
+      <ul class="ilist">
+        <li><strong>⭐ Möller's Omega-3 (150 kapsül):</strong> DK <code>140–175 DKK</code> <span class="tr-ref">(~1.180 TL · TR 2.200–2.600 TL)</span> → <span class="limit">≤ 190 DKK (%47–57 kâr)</span></li>
+        <li><strong>⭐ Olaplex No. 3 (100 ml):</strong> DK <code>210–240 DKK</code> <span class="tr-ref">(~1.690 TL · TR 3.000–3.500 TL)</span> → <span class="limit">≤ 255 DKK (%45–51 kâr)</span></li>
+        <li><strong>⚠️ Eczane (`Field's Apotek`) uyarısı:</strong> Ağrı kesici jel DK'da TR'nin 2–3 katı (<code>185–215 DKK</code>) — stoklamayın, sadece acil ağrı varsa alın!</li>
+      </ul>
+    </div>
+
+    <div class="card gift" data-id="m7">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="store-name">7. 🍬 Normal</span>
+          <span class="loc-pill">Plan 0 · Metro / Bog &amp; idé yanı</span>
+        </div>
+        <span class="badge-type bt-gift">Eşe Dosta</span>
+      </div>
+      <p class="desc">Danimarka'nın en uygun fiyatlı çikolata, şekerleme ve minik kozmetik/bakım zinciri — ofise/arkadaşlara dağıtmalık <code>15–50 DKK</code>'lık sürpriz paketler (<em>Anthon Berg</em>, <em>Toms</em>, <em>Marabou</em>, el kremleri, şekerlemeler) çok ucuza çıkar!</p>
+    </div>
+
+    <div class="card both" data-id="m8">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="store-name">8. 🧀 Bilka OneStop (EN SONA — 14:40–15:05!)</span>
+          <span class="loc-pill">Plan 0 · Dev Hipermarket</span>
+        </div>
+        <span class="badge-type bt-both">Peynir + Hediye</span>
+      </div>
+      <p class="desc"><strong>Peynirler (uçuş: sert/vakumlu el bagajında OK; yumuşak/küflü mutlaka uçak altı valize!):</strong></p>
+      <ul class="ilist">
+        <li><strong>⭐ Castello Danablu (125–150g, mavi küflü):</strong> <code>12–23 DKK</code> <span class="tr-ref">(~90–170 TL · TR 250–500 TL)</span> → <span class="limit">≤ 28 DKK (%55–70 ucuz!)</span></li>
+        <li><strong>⭐ Thise Vesterhavsost (Kuzey Denizi eskitilmiş sert):</strong> <code>45–65 DKK</code> <span class="tr-ref">(~340–490 TL · DK #1 kült peynir!)</span> → <span class="limit">≤ 70 DKK · El bagajı OK</span></li>
+        <li><strong>Parmigiano Reggiano (200g):</strong> <code>52–62 DKK</code> <span class="tr-ref">(~430 TL · TR 500–750 TL)</span> → <span class="limit">≤ 65 DKK · El bagajı OK</span></li>
+        <li><strong>Castello Aged Havarti (200–400g):</strong> <code>34–52 DKK</code> <span class="tr-ref">(~255–390 TL)</span> · <strong>Comté (200g):</strong> <code>~60 DKK</code> <span class="tr-ref">(TR 750–1.000 TL)</span></li>
+      </ul>
+      <p class="desc" style="margin-top:8px;"><strong>🎁 Eşe Dosta Klasik Danimarka Lezzet Hediyeleri (Bilka'da çok uygun!):</strong></p>
+      <ul class="ilist">
+        <li><strong>⭐ Anthon Berg</strong> (badem ezmeli / likörlü ikonik çikolata): <code>28–69 DKK</code> <span class="tr-ref">(~210–520 TL · TR 350–650+ TL)</span></li>
+        <li><strong>⭐ Lakrids by Bülow</strong> (çikolatalı gurme Danimarka meyankökü — <strong>"A - Original"</strong>, <strong>"D - Salt &amp; Caramel"</strong> veya <strong>"Crispy Raspberry"</strong> seç!): <code>95–165 DKK</code> <span class="tr-ref">(TR 1.000–1.500+ TL)</span></li>
+        <li><strong>Royal Dansk / Kjeldsens</strong> metal kutu tereyağlı kurabiye: <code>25–45 DKK</code> <span class="tr-ref">(~190–340 TL · aile/ofis için birebir!)</span></li>
+      </ul>
     </div>
 
   </section>
 
-  <!-- AVM FİYAT & KÂR KARŞILAŞTIRMA REHBERİ -->
-  <section class="section" id="alisveris">
-    <div class="sec-head h-blue">
-      <div class="sec-title">🛍️ Alışveriş Fiyat &amp; Kâr Rehberi (DK vs TR)</div>
-      <div class="sec-sub">1 DKK ≈ 7,50 TL · 300+ DKK mağazada kasada Tax-Free (~%12) iste!</div>
-    </div>
-
-    <!-- ANLIK KÂR HESAPLAYICI -->
+  <!-- ANLIK KÂR HESAPLAYICI -->
+  <section class="section" id="hesapla">
     <div class="calc-box">
-      <div class="calc-title">🧮 Rafta Anlık Kâr Hesaplayıcı</div>
+      <div class="calc-title">🧮 Rafta Anlık Fiyat &amp; Kâr Hesaplayıcı (1 DKK ≈ 7,50 TL)</div>
       <div class="calc-row">
         <div class="calc-field">
           <label for="inDkk">Raf Fiyatı (DKK)</label>
-          <input type="number" id="inDkk" inputmode="decimal" placeholder="ör. 950">
+          <input type="number" id="inDkk" inputmode="decimal" placeholder="ör. 899">
         </div>
         <div class="calc-field">
           <label for="inTr">TR Fiyatı (TL — opsiyonel)</label>
           <input type="number" id="inTr" inputmode="decimal" placeholder="ör. 11500">
         </div>
       </div>
-      <div class="calc-out" id="calcOut">DKK fiyatını yaz → TL ve Tax-Free (~%12) net fiyatını anında gör.</div>
-    </div>
-
-    <!-- 1. AYAKKABI -->
-    <div class="card">
-      <div class="card-top">
-        <span class="time">👟 4 Mevsim Günlük Gore-Tex Ayakkabı (45 No)</span>
-        <span class="price free">Büyük Kâr</span>
-      </div>
-      <p class="desc">Koşu ayakkabısı görüntüsü olmayan, sade, şık, 4 mevsim konforlu modeller (<strong>Field's: ECCO · Skoringen · Sport 24</strong>):</p>
-      <table class="ptable">
-        <thead>
-          <tr><th>Model &amp; Mağaza</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Alınır Sınırı</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>⭐ ECCO Street 720 GTX</strong><span class="subnote">ECCO / Skoringen · Şık deri, 360° GTX Surround</span></td>
-            <td>699–1.399 DKK<span class="subnote">~5.250–10.500 TL</span></td>
-            <td>10.990–12.990 TL</td>
-            <td><span class="tag-ok">≤ 1.150 DKK</span><span class="subnote">≤1.000 kaçırma!</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ ECCO BIOM 2.2 GTX</strong><span class="subnote">ECCO / Skoringen · En rahat yürüyüş tabanı</span></td>
-            <td>750–1.399 DKK<span class="subnote">~5.625–10.500 TL</span></td>
-            <td>10.990–12.990 TL</td>
-            <td><span class="tag-ok">≤ 1.150 DKK</span><span class="subnote">≤1.000 süper!</span></td>
-          </tr>
-          <tr>
-            <td><strong>ECCO Soft 7 GTX</strong><span class="subnote">ECCO · En klasik düz deri şehir ayakkabısı</span></td>
-            <td>1.199–1.400 DKK<span class="subnote">~9.000–10.500 TL</span></td>
-            <td>7.500–10.500 TL</td>
-            <td><span class="tag-mid">≤ 950 DKK</span><span class="subnote">indirimdeyse</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ On Cloud 5 / 6 Waterproof</strong><span class="subnote">Sport 24 · Bulut konforu, sade şehir stili</span></td>
-            <td>1.200–1.500 DKK<span class="subnote">~9.000–11.250 TL</span></td>
-            <td>11.500–14.750+ TL</td>
-            <td><span class="tag-ok">≤ 1.450 DKK</span><span class="subnote">TF ile %30–40!</span></td>
-          </tr>
-          <tr>
-            <td><strong>Salomon XT-6 / X Ultra GTX</strong><span class="subnote">Sport 24 / Friluftsland</span></td>
-            <td>1.300–1.650 DKK<span class="subnote">~9.750–12.375 TL</span></td>
-            <td>8.500–14.999 TL</td>
-            <td><span class="tag-mid">XT-6 ≤1.600</span><span class="subnote">X Ultra ≤1.150</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 2. DEFTER (TOMOE RIVER!) -->
-    <div class="card shop">
-      <div class="card-top">
-        <span class="time">📓 Tomoe River &amp; Kaliteli Defterler</span>
-        <span class="price free">%35–55 Kâr</span>
-      </div>
-      <p class="desc"><strong>Area Store</strong> (<em>Store Kongensgade 40H</em>, Cuma 11–18) &amp; yedek <strong>Etiket Paper</strong> (<em>Amagerbrogade 7</em>, 11–17:30) · <em>Field's Bog &amp; idé'de sadece Leuchtturm1917 var!</em></p>
-      <table class="ptable">
-        <thead>
-          <tr><th>Defter &amp; Mağaza</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Alınır Sınırı</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>⭐ Hobonichi A5 Plain/Graph</strong><span class="subnote">Area Store / Etiket Paper · 52g Tomoe River</span></td>
-            <td>145–165 DKK<span class="subnote">~1.100–1.240 TL</span></td>
-            <td>1.650–2.200+ TL</td>
-            <td><span class="tag-ok">≤ 185 DKK</span><span class="subnote">Denemelik #1!</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Etiket Paper Tomoe River</strong><span class="subnote">Amagerbrogade 7 · El yapımı Tomoe River</span></td>
-            <td>150–260 DKK<span class="subnote">~1.125–1.950 TL</span></td>
-            <td>TR'de yok</td>
-            <td><span class="tag-ok">Kopenhag özel</span></td>
-          </tr>
-          <tr>
-            <td><strong>Hobonichi Weeks / HON</strong><span class="subnote">Area Store / Etiket Paper · 52g Tomoe River</span></td>
-            <td>249–489 DKK<span class="subnote">~1.870–3.670 TL</span></td>
-            <td>3.500–8.500 TL</td>
-            <td><span class="tag-ok">≤ 500 DKK</span><span class="subnote">%40–55 kârlı</span></td>
-          </tr>
-          <tr>
-            <td><strong>Leuchtturm1917 A5 80g</strong><span class="subnote">Stelling / Field's Bog &amp; idé (Plan 0)</span></td>
-            <td>190–220 DKK<span class="subnote">~1.425–1.650 TL</span></td>
-            <td>2.800–3.200 TL</td>
-            <td><span class="tag-ok">≤ 240 DKK</span><span class="subnote">%45–55 kârlı</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 2B. DOLMAKALEM -->
-    <div class="card">
-      <div class="card-top">
-        <span class="time">🖋️ Dolmakalem (M / Medium Uç · Kaygan &amp; Akıtmaz)</span>
-        <span class="price free">%35–55 Kâr</span>
-      </div>
-      <p class="desc"><strong>Stelling Papir &amp; Penne</strong> (<em>Store Kirkestræde 1</em>, Cuma 10–19) — sadece <strong>M (Medium)</strong> uçlu, kaygan ve akıtmayan kârlı modeller:</p>
-      <table class="ptable">
-        <thead>
-          <tr><th>Model &amp; Özellik</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Alınır Sınırı</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>🏆 #1 TWSBI Eco (M · Pistonlu)</strong><span class="subnote">Stokta varsa hiç düşünme! Cam gibi M uç + O-ring contalı</span></td>
-            <td>280–350 DKK<span class="subnote">~2.100–2.625 TL</span></td>
-            <td>4.200–6.800 TL</td>
-            <td><span class="tag-ok">≤ 360 DKK</span><span class="subnote">%45–55 kâr!</span></td>
-          </tr>
-          <tr>
-            <td><strong>🥈 #2 LAMY AL-Star (M uç)</strong><span class="subnote">Stelling'de garanti stok! Alüminyum, kaygan M uç (tutuşu dene)</span></td>
-            <td>237–315 DKK<span class="subnote">~1.780–2.360 TL</span></td>
-            <td>3.500–4.000 TL</td>
-            <td><span class="tag-ok">≤ 330 DKK</span><span class="subnote">%38–50 kâr!</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Platinum Plaisir (05 / M)</strong><span class="subnote">Alüminyum + <em>Slip &amp; Seal</em>: akıtmaz, 1 yıl kurumaz</span></td>
-            <td>129–175 DKK<span class="subnote">~970–1.310 TL</span></td>
-            <td>1.500–2.400 TL</td>
-            <td><span class="tag-ok">≤ 185 DKK</span><span class="subnote">%35–50 kâr</span></td>
-          </tr>
-          <tr>
-            <td><strong>Pelikan M200 (M · Üst segment)</strong><span class="subnote">Efsane kaygan pistonlu Alman M uç (bütçe çıkarsa)</span></td>
-            <td>1.050–1.350 DKK<span class="subnote">TF ~6.9–8.9k TL</span></td>
-            <td>10.500–14.500 TL</td>
-            <td><span class="tag-mid">≤ 1.250 DKK</span><span class="subnote">TF ile %25–38</span></td>
-          </tr>
-          <tr>
-            <td><strong>Hexo / Lamy Studio / Pilot MR</strong><span class="subnote">TR fiyatları DK'ya çok yakın — DK'da alma!</span></td>
-            <td>250–900 DKK</td>
-            <td>1.4k–7k TL</td>
-            <td><span class="tag-no">TR daha iyi</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 3. PEYNİR -->
-    <div class="card">
-      <div class="card-top">
-        <span class="time">🧀 Peynirler (Field's · Bilka OneStop, Plan 0)</span>
-        <span class="price free">%30–70 Kâr</span>
-      </div>
-      <p class="desc"><strong>✈️ Uçuş kuralı:</strong> <strong>Sert/vakumlu peynirler</strong> el bagajında serbest; <strong>yumuşak/küflü peynirleri</strong> mutlaka <strong>uçak altı valize</strong> koy!</p>
-      <table class="ptable">
-        <thead>
-          <tr><th>Peynir (Bilka OneStop)</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Not</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>⭐ Castello Danablu (125–150g)</strong><span class="subnote">Danimarka mavi küflü · Valize koy</span></td>
-            <td>12–23 DKK<span class="subnote">~90–170 TL</span></td>
-            <td>250–500 TL</td>
-            <td><span class="tag-ok">≤ 28 DKK</span><span class="subnote">%55–70 ucuz</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Thise Vesterhavsost</strong><span class="subnote">Kuzey Denizi eskitilmiş sert · El bagajı OK</span></td>
-            <td>45–65 DKK<span class="subnote">~340–490 TL</span></td>
-            <td>TR'de yok<span class="subnote">muadil 700+ TL</span></td>
-            <td><span class="tag-ok">≤ 70 DKK</span><span class="subnote">DK #1 peyniri</span></td>
-          </tr>
-          <tr>
-            <td><strong>Parmigiano Reggiano (200g)</strong><span class="subnote">Zanetti / Princip · Sert, el bagajı OK</span></td>
-            <td>52–62 DKK<span class="subnote">~390–465 TL</span></td>
-            <td>500–750 TL</td>
-            <td><span class="tag-ok">≤ 65 DKK</span><span class="subnote">125g ≤ 38 DKK</span></td>
-          </tr>
-          <tr>
-            <td><strong>Castello Aged Havarti (200–400g)</strong><span class="subnote">Yarı sert Danimarka klasiği</span></td>
-            <td>34–52 DKK<span class="subnote">~255–390 TL</span></td>
-            <td>550–800 TL</td>
-            <td><span class="tag-ok">≤ 55 DKK</span></td>
-          </tr>
-          <tr>
-            <td><strong>Comté 6–12 ay (200g)</strong><span class="subnote">Sert Fransız peyniri · El bagajı OK</span></td>
-            <td>~60 DKK<span class="subnote">~450 TL</span></td>
-            <td>750–1.000 TL</td>
-            <td><span class="tag-ok">≤ 68 DKK</span><span class="subnote">%40–55 kârlı</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 4. HEDİYELİK -->
-    <div class="card">
-      <div class="card-top">
-        <span class="time">🎁 Eşe Dosta Hediyelik (Bilka · Søstrene Grene · Normal)</span>
-        <span class="price">Hafif &amp; Şık</span>
-      </div>
-      <table class="ptable">
-        <thead>
-          <tr><th>Ürün &amp; Mağaza</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Not</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>⭐ Anthon Berg Çikolata/Marzipan</strong><span class="subnote">Bilka / Normal · İkonik Danimarka</span></td>
-            <td>28–69 DKK<span class="subnote">~210–520 TL</span></td>
-            <td>350–650+ TL</td>
-            <td><span class="tag-ok">Hediye #1</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Lakrids by Bülow</strong><span class="subnote">Bilka / Duty-Free · "A", "D" veya "Crispy Raspberry"</span></td>
-            <td>95–165 DKK<span class="subnote">~710–1.240 TL</span></td>
-            <td>1.000–1.500+ TL</td>
-            <td><span class="tag-ok">Çok şık DK</span></td>
-          </tr>
-          <tr>
-            <td><strong>Royal Dansk / Kjeldsens Kurabiye</strong><span class="subnote">Bilka · Metal kutu tereyağlı</span></td>
-            <td>25–45 DKK<span class="subnote">~190–340 TL</span></td>
-            <td>350–550 TL</td>
-            <td><span class="tag-ok">Ofis / aile</span></td>
-          </tr>
-          <tr>
-            <td><strong>Søstrene Grene Tasarım</strong><span class="subnote">Field's · Kupa, mum, harman çay, dekor</span></td>
-            <td>20–75 DKK<span class="subnote">~150–560 TL</span></td>
-            <td>TR'de yok</td>
-            <td><span class="tag-ok">Uygun &amp; şık</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 5. ECZANE & MATAS -->
-    <div class="card warn">
-      <div class="card-top">
-        <span class="time">💊 Eczane Ağrı Kesici Jel (Field's Apotek) vs Matas</span>
-        <span class="price red-p">Jel DK'da Pahalı!</span>
-      </div>
-      <p class="desc"><strong>⚠️ Stoklama:</strong> Türkiye'de eczane tavan fiyatlı olduğu için <strong>ağrı kesici jel DK'da %65–200 daha pahalı!</strong> Sadece şu an ağrı varsa acil al.</p>
-      <table class="ptable">
-        <thead>
-          <tr><th>Ürün &amp; Mağaza</th><th>Beklenen DK</th><th>TR Fiyatı</th><th>Karar</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Voltaren Gel %1.16 (150g)</strong><span class="subnote">Field's Apotek</span></td>
-            <td>~185 DKK<span class="subnote">~1.390 TL</span></td>
-            <td>~460 TL<span class="subnote">50g = 153 TL</span></td>
-            <td><span class="tag-no">TR 3× ucuz!</span></td>
-          </tr>
-          <tr>
-            <td><strong>Voltaren Forte %2.32 (150g)</strong><span class="subnote">Field's Apotek</span></td>
-            <td>~215 DKK<span class="subnote">~1.610 TL</span></td>
-            <td>~980 TL<span class="subnote">50g = 326 TL</span></td>
-            <td><span class="tag-no">TR çok ucuz</span></td>
-          </tr>
-          <tr>
-            <td><strong>Ipren 200mg (20 tablet)</strong><span class="subnote">Field's Apotek · Acil ağrı kesici</span></td>
-            <td>~29 DKK<span class="subnote">~215 TL</span></td>
-            <td>~100 TL</td>
-            <td><span class="tag-mid">Acilse OK</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Möller's Omega-3 (150 kapsül)</strong><span class="subnote">Field's Matas · Asıl kârlı sağlık ürünü!</span></td>
-            <td>140–175 DKK<span class="subnote">~1.050–1.315 TL</span></td>
-            <td>2.200–2.600 TL</td>
-            <td><span class="tag-ok">≤ 190 DKK</span><span class="subnote">%47–57 kâr!</span></td>
-          </tr>
-          <tr>
-            <td><strong>⭐ Olaplex No. 3 (100 ml)</strong><span class="subnote">Field's Matas</span></td>
-            <td>210–240 DKK<span class="subnote">~1.575–1.800 TL</span></td>
-            <td>3.000–3.500 TL</td>
-            <td><span class="tag-ok">≤ 255 DKK</span><span class="subnote">%45–51 kâr!</span></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="calc-out" id="calcOut">DKK fiyatını yaz → TL ve 300+ DKK Tax-Free (~%12) net fiyatını anında gör.</div>
     </div>
   </section>
 
-  <!-- CUMARTESİ DÖNÜŞ HATIRLATMASI -->
+  <!-- AVM SONRASI AKŞAM PLANI -->
+  <section class="section" id="sonrasi">
+    <div class="sec-head h-pink">
+      <div class="sec-title">♨️ AVM Sonrası Final Akşamı (15:05 → 23:25)</div>
+      <div class="sec-sub">Ulaşım 0 DKK (City Pass Large 48h) · Tango için 200 DKK nakit unutma!</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="store-name">15:05–15:20 · 🏨 Poşetleri &amp; Peynirleri Otele Bırak</span>
+        <span class="loc-pill">M1 · 1 durak (2 dk)</span>
+      </div>
+      <p class="desc">Field's'ten <strong>M1 (Vanløse yönü)</strong> 1 durak → <strong>Bella Center</strong>. Poşetleri &amp; peynirleri odaya bırak, <strong>mayo &amp; terlik</strong> al → <strong>15:20</strong> çık!</p>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-top">
+        <span class="store-name">16:00–17:30 · ♨️ CopenHot Jakuzi &amp; Sauna</span>
+        <span class="badge-type bt-pink">Refshaleøen</span>
+      </div>
+      <p class="desc"><strong>Refshalevej 195.</strong> 3°C havada <strong>40°C odun ateşli açık hava jakuzisi + sauna + soğuk dalış</strong> (havlu &amp; sıcak soyunma odası dahil).<br><strong>Ulaşım:</strong> M1 (<em>Vanløse</em>, 4 durak) → <strong>Christianshavn St.</strong> → <strong>2A otobüsü</strong> son durak <strong>Refshaleøen</strong> (+10 dk yürüyüş).</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="https://www.copenhot.com/">🎟️ CopenHot</a>
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=CopenHot+Refshalevej+195+Copenhagen&travelmode=transit">🚌 2A Canlı Rota</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="store-name">17:45–19:20 · 🧳 Valiz &amp; Blender (20 kg) + Hızlı Yemek</span>
+        <span class="loc-pill">Otel</span>
+      </div>
+      <p class="desc">Blender + ayakkabı + <strong>yumuşak/küflü peynirleri kayıtlı valize</strong> yerleştir (20 kg limit!), dans kıyafetini giy. Hızlı yemek: <strong>Field's Food Lounge</strong> veya 6A üstünde <strong>Nørrebro / Poulette</strong> (95–115 DKK). <strong>19:20</strong> otelden çık!</p>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-top">
+        <span class="store-name">20:00–22:45 · 💃 Julemilonga (Dansekapellet)</span>
+        <span class="badge-type bt-pink">200 DKK NAKİT</span>
+      </div>
+      <p class="desc"><strong>Kuppelsalen i Dansekapellet (Bispebjerg Torv 1).</strong> M1 → <strong>Nørreport</strong> → <strong>6A otobüsü</strong> kapıda! <strong>100 DKK/kişi nakit</strong> — <strong>sınırsız sıcak gløgg &amp; æbleskiver</strong> dahil! 22:45 çıkış → ~23:25 otel.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&travelmode=transit">🚌 6A Canlı Rota</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUMARTESİ SABAHI -->
   <section class="section" id="cumartesi">
     <div class="sec-head">
-      <div class="sec-title">✈️ 5 Aralık Cumartesi — Erken Dönüş</div>
-      <div class="sec-sub">07:00 otel çıkışı → 07:45 CPH Terminal 3 → 11:30 uçuşu (0 DKK)</div>
+      <div class="sec-title">✈️ 5 Aralık Cumartesi — Eve Dönüş</div>
+      <div class="sec-sub">07:00 çıkış → 07:45 CPH Terminal 3 → 11:30 uçuşu (0 DKK)</div>
     </div>
-    <div class="card good">
-      <p class="desc"><strong>1)</strong> <strong>07:00</strong> Bella Center M1 → Christianshavn → M2 → <strong>CPH Terminal 3</strong> (<em>City Pass Large 48h</em> ~10:35'e kadar geçerli!).<br><strong>2)</strong> 300+ DKK mağazalardan aldığın <strong>Tax-Free fişlerini bagaj tesliminden ÖNCE</strong> gümrükte damgalat!<br><strong>3)</strong> Duty-Free (0 kg valiz): <strong>Hendrick's Gin 1L</strong> (<strong>349 DKK</strong>, %40 kârlı; 2 yetişkin = toplam 2L hak).</p>
+    <div class="card both">
+      <p class="desc"><strong>1)</strong> <strong>07:00</strong> M1 → Christianshavn → M2 → <strong>CPH Terminal 3</strong> (<em>City Pass Large</em> ~10:35'e kadar geçerli).<br><strong>2)</strong> 300+ DKK <strong>Tax-Free fişlerini bagaj tesliminden ÖNCE</strong> damgalat!<br><strong>3)</strong> Duty-Free (0 kg valiz): <strong>Hendrick's Gin 1L</strong> (<strong>349 DKK</strong>, %40 kâr; 2 yetişkin = 2L hak).</p>
     </div>
   </section>
 
@@ -784,7 +536,6 @@
     <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
     <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
-    <a class="btn" href="../p-94k7m2x/">📖 4 Günlük Rehber</a>
   </div>
 
 </div>
@@ -792,9 +543,9 @@
 <script>
 (function(){
   try {
-    var key = 'dk_fri_dec4_final_v1';
+    var key = 'dk_fields_plan_dec4_v1';
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#plan .card[data-id]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#avm .card[data-id]'));
 
     function updateProg(){
       var total = cards.length, done = 0;
@@ -805,7 +556,7 @@
       if (fill) fill.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
     }
 
-    function updateClockAndActive(){
+    function updateClock(){
       var now = new Date();
       var timeStr = now.toLocaleTimeString('tr-TR', {
         timeZone: 'Europe/Copenhagen',
@@ -814,43 +565,6 @@
       });
       var el = document.getElementById('cphClock');
       if (el) el.textContent = 'Kopenhag: ' + timeStr;
-
-      var parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Copenhagen',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-      }).formatToParts(now);
-      var map = {};
-      parts.forEach(function(p){ map[p.type] = p.value; });
-      var dateStr = map.year + '-' + map.month + '-' + map.day;
-      var mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
-
-      cards.forEach(function(c){ c.classList.remove('now', 'next'); });
-      if (dateStr === '2026-12-04') {
-        var foundNow = false;
-        cards.forEach(function(c){
-          var s = parseInt(c.getAttribute('data-start'), 10);
-          var e = parseInt(c.getAttribute('data-end'), 10);
-          if (!c.classList.contains('done') && mins >= s && mins <= e) {
-            c.classList.add('now');
-            foundNow = true;
-          }
-        });
-        if (!foundNow) {
-          for (var i = 0; i < cards.length; i++) {
-            var c = cards[i];
-            var e = parseInt(c.getAttribute('data-end'), 10);
-            if (!c.classList.contains('done') && mins < e) {
-              c.classList.add('next');
-              break;
-            }
-          }
-        }
-      }
     }
 
     cards.forEach(function(card){
@@ -863,13 +577,12 @@
         card.classList.toggle('done', cb.checked);
         localStorage.setItem(key, JSON.stringify(saved));
         updateProg();
-        updateClockAndActive();
       });
     });
 
     updateProg();
-    updateClockAndActive();
-    setInterval(updateClockAndActive, 30000);
+    updateClock();
+    setInterval(updateClock, 30000);
 
     var inDkk = document.getElementById('inDkk');
     var inTr = document.getElementById('inTr');
@@ -879,7 +592,7 @@
       var dkk = parseFloat(inDkk.value);
       var tr = parseFloat(inTr.value);
       if (!dkk || dkk <= 0) {
-        calcOut.innerHTML = 'DKK fiyatını yaz → TL ve Tax-Free (~%12) net fiyatını anında gör.';
+        calcOut.innerHTML = 'DKK fiyatını yaz → TL ve 300+ DKK Tax-Free (~%12) net fiyatını anında gör.';
         return;
       }
       var tl = dkk * 7.5;
