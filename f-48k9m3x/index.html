@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Final Akşamı · 4 Ara">
-<title>Final Akşamı &amp; Yarın Uçuş · 4–5 Aralık</title>
+<meta name="apple-mobile-web-app-title" content="CPH Duty-Free · 5 Ara">
+<title>5 Aralık Cumartesi · CPH Duty-Free &amp; Dönüş Rehberi</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -14,26 +14,26 @@
     --ink: #0f172a;
     --muted: #475569;
     --line: #e2e8f0;
-    --green-bg: #f0fdf4;
-    --green-bd: #16a34a;
-    --pink-bg: #fffbfd;
-    --pink-bd: #db2777;
-    --food-bg: #fff7ed;
-    --food-bd: #ea580c;
     --blue-bg: #eff6ff;
     --blue-bd: #2563eb;
+    --green-bg: #f0fdf4;
+    --green-bd: #16a34a;
     --amber-bg: #fffbeb;
     --amber-bd: #d97706;
+    --wine-bg: #fdf2f8;
+    --wine-bd: #be185d;
+    --choco-bg: #fff7ed;
+    --choco-bd: #c2410c;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    padding: 0 0 50px 0;
+    padding: 0 0 54px 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    font-size: 15.3px;
+    font-size: 15px;
     line-height: 1.45;
   }
   .topbar {
@@ -70,23 +70,10 @@
     padding: 2px 7px;
     border-radius: 99px;
   }
-  .prog-bar {
-    height: 4px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 7px;
-  }
-  .prog-fill {
-    height: 100%;
-    width: 0%;
-    background: #22c55e;
-    transition: width 0.2s ease;
-  }
   .nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
   }
   .nav a {
     display: block;
@@ -95,28 +82,28 @@
     color: #f8fafc;
     background: rgba(255,255,255,0.13);
     border-radius: 8px;
-    padding: 6px 4px;
-    font-size: 12px;
+    padding: 6px 3px;
+    font-size: 11.4px;
     font-weight: 700;
   }
-  .nav a.nav-pink { background: rgba(219, 39, 119, 0.58); }
-  .nav a.nav-blue { background: rgba(37, 99, 235, 0.58); }
+  .nav a.nav-wine { background: rgba(190, 24, 93, 0.62); }
+  .nav a.nav-choco { background: rgba(194, 65, 12, 0.62); }
   .nav a:active { background: rgba(255,255,255,0.28); }
 
-  .wrap { max-width: 600px; margin: 0 auto; padding: 10px 12px 12px 12px; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 10px 12px 12px 12px; }
 
-  .done-strip {
-    background: var(--green-bg);
-    border-left: 4px solid var(--green-bd);
+  .quota-strip {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue-bd);
     border-radius: 10px;
-    padding: 8px 11px;
-    margin-bottom: 10px;
-    font-size: 13.3px;
-    color: #14532d;
+    padding: 9px 11px;
+    margin-bottom: 11px;
+    font-size: 13.2px;
+    color: #1e3a8a;
   }
 
-  .section { scroll-margin-top: 98px; }
-  .section + .section { margin-top: 16px; }
+  .section { scroll-margin-top: 86px; }
+  .section + .section { margin-top: 18px; }
 
   .sec-head {
     background: #0f172a;
@@ -125,9 +112,11 @@
     padding: 9px 13px;
     margin-bottom: 9px;
   }
-  .sec-head.h-blue { background: #1e3a8a; }
-  .sec-title { font-size: 15.3px; font-weight: 800; margin: 0; }
-  .sec-sub { font-size: 12.1px; opacity: 0.92; margin-top: 2px; }
+  .sec-head.h-amber { background: #92400e; }
+  .sec-head.h-wine { background: #9d174d; }
+  .sec-head.h-choco { background: #9a3412; }
+  .sec-title { font-size: 15.2px; font-weight: 800; margin: 0; }
+  .sec-sub { font-size: 12px; opacity: 0.92; margin-top: 2px; }
 
   .card {
     background: var(--card);
@@ -136,72 +125,53 @@
     padding: 12px 13px;
     margin-bottom: 9px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
-    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    transition: opacity 0.15s, background 0.15s;
   }
-  .card.done { opacity: 0.52; background: #f1f5f9; }
+  .card.done { opacity: 0.5; background: #f1f5f9; }
+  .card.good { border-left: 4px solid var(--green-bd); background: var(--green-bg); }
   .card.amber { border-left: 4px solid var(--amber-bd); background: var(--amber-bg); }
-  .card.food { border-left: 4px solid var(--food-bd); background: var(--food-bg); }
-  .card.highlight { border-left: 4px solid var(--pink-bd); background: var(--pink-bg); }
-  .card.blue { border-left: 4px solid var(--blue-bd); background: var(--blue-bg); }
-  .card.now {
-    border: 2px solid #2563eb;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
-  }
-  .card.done.now { border: 1px solid var(--line); box-shadow: none; }
+  .card.wine { border-left: 4px solid var(--wine-bd); background: var(--wine-bg); }
+  .card.choco { border-left: 4px solid var(--choco-bd); background: var(--choco-bg); }
 
   .card-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     margin-bottom: 5px;
   }
   .time-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .chk { width: 20px; height: 20px; accent-color: #16a34a; margin: 0; flex-shrink: 0; cursor: pointer; }
-  .time { font-weight: 800; font-size: 14.5px; color: #0f172a; font-variant-numeric: tabular-nums; }
-  .dur {
+  .title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .pill {
     font-size: 11.4px;
-    font-weight: 700;
-    color: #334155;
-    background: #e2e8f0;
-    padding: 2px 7px;
-    border-radius: 99px;
-  }
-  .live-badge {
-    display: none;
-    font-size: 11px;
     font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 99px;
-    letter-spacing: 0.2px;
-  }
-  .card.now:not(.done) .live-badge.is-now {
-    display: inline-block;
-    background: #2563eb;
-    color: #fff;
-  }
-  .card.next:not(.done) .live-badge.is-next {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-  .price {
-    font-size: 12px;
-    font-weight: 800;
-    color: #0f172a;
-    background: #fef3c7;
-    border: 1px solid #fcd34d;
     padding: 2px 8px;
     border-radius: 99px;
     white-space: nowrap;
   }
-  .price.free { background: #dcfce7; border-color: #86efac; color: #166534; }
-  .price.pink-p { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
-  .price.food-p { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+  .p-green { background: #dcfce7; color: #166534; }
+  .p-amber { background: #fef3c7; color: #92400e; }
+  .p-red { background: #fee2e2; color: #991b1b; }
+  .p-blue { background: #dbeafe; color: #1e40af; }
 
-  .title { font-size: 15.3px; font-weight: 700; margin: 2px 0 4px 0; }
-  .desc { font-size: 13.7px; color: var(--muted); margin: 0; }
-  .ilist { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.5px; color: #334155; }
+  .price-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 8px;
+    margin: 7px 0;
+    font-size: 12.2px;
+  }
+  .pb-col span { display: block; font-size: 10.8px; color: #64748b; font-weight: 700; }
+  .pb-col strong { color: #0f172a; font-size: 13px; }
+  .pb-col.cph strong { color: #15803d; }
+
+  .desc { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .ilist { margin: 6px 0 0 0; padding-left: 17px; font-size: 13.4px; color: #334155; }
   .ilist li { margin-bottom: 4px; }
 
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
@@ -211,7 +181,7 @@
     gap: 4px;
     text-decoration: none;
     font-family: inherit;
-    font-size: 12.8px;
+    font-size: 12.6px;
     font-weight: 700;
     padding: 6px 10px;
     border-radius: 9px;
@@ -221,8 +191,35 @@
     cursor: pointer;
   }
   .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .btn-pink { background: #be185d; color: #fff; border-color: #be185d; }
-  .btn-food { background: #c2410c; color: #fff; border-color: #c2410c; }
+
+  .calc-box {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-top: 14px;
+  }
+  .calc-title { font-weight: 800; font-size: 14px; margin: 0 0 8px 0; }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .calc-field label { display: block; font-size: 11.4px; color: #cbd5e1; margin-bottom: 3px; }
+  .calc-field input {
+    width: 100%;
+    padding: 8px 9px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .calc-out {
+    margin-top: 8px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.1px;
+  }
 
   .footer-links {
     margin-top: 16px;
@@ -240,135 +237,47 @@
 
 <div class="topbar">
   <div class="top-row">
-    <div class="brand">💃 Final Akşamı &amp; Yarın Uçuş</div>
+    <div class="brand">✈️ 5 Ara Cmt · CPH Duty-Free &amp; Dönüş</div>
     <div class="meta-right">
       <span class="clock" id="cphClock">Kopenhag: --:--</span>
-      <span class="prog-pill" id="progTxt">0/5</span>
+      <span class="prog-pill" id="progTxt">0/10</span>
     </div>
   </div>
-  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
   <nav class="nav">
-    <a href="#plan">📍 Bu Akşam</a>
-    <a href="#tango" class="nav-pink">💃 Julemilonga</a>
-    <a href="#cumartesi" class="nav-blue">✈️ Yarın 07:00</a>
+    <a href="#ucus">✈️ Sabah</a>
+    <a href="#yuksek">🍊 Likör/Rom</a>
+    <a href="#sarap" class="nav-wine">🍷 Şarap</a>
+    <a href="#cikolata" class="nav-choco">🍫 Çikolata</a>
   </nav>
 </div>
 
 <div class="wrap">
 
-  <div class="done-strip">
-    <strong>✅ Tamamlandı:</strong> Roskilde Katedrali · Viking Gemi Müzesi · Field's AVM alışverişi! 🎉<br>
-    <strong>🔄 Güncelleme:</strong> <em>CopenHot</em> randevusuz ve saat 16:00 geçtiği için iptal edildi (hiçbir ücret yanmadı) — yerine stressiz valiz + güzel veda yemeği + <strong>20:00 Julemilonga</strong>!
+  <div class="quota-strip">
+    <strong>🛂 2 Yetişkin TR Gümrük Hakkı (Ayrı Ayrı!):</strong> <strong>2L yüksek alkol (&gt;%22)</strong> + <strong>4L düşük alkol (≤%22)</strong>!<br>
+    <strong>💱 Kur (5 Ara):</strong> <code>1 DKK ≈ 7,40 TL</code> · <code>1 EUR ≈ 55,25 TL</code> · <em>CPH kasada mutlaka İstanbul (Non-EU) biniş kartını okut!</em>
   </div>
 
-  <!-- BU AKŞAMIN 4 ADIMI -->
-  <section class="section" id="plan">
-
-    <div class="card amber" data-id="e1" data-start="960" data-end="990">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">16:00–16:25</span>
-          <span class="dur">5 dk!</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
-        </div>
-        <span class="price">200 DKK NAKİT</span>
-      </div>
-      <div class="title">1. 💵 Field's'ten Çıkmadan ATM'den 200 DKK Çek → Otele Geç</div>
-      <p class="desc"><strong>Tam Metro çıkışında!</strong> <strong>Plan 0 · Sport 24 yanındaki <em>Nykredit (Kontanten)</em> ATM</strong>'den (veya Plan 1 · <em>Nordea</em> ATM) akşamki Tango için <strong>200 DKK</strong> çek — ekranda mutlaka <strong><code>Without Conversion / Continue in DKK</code></strong> seç!<br>
-      Sonra <strong>M1 (Vanløse yönü) 1 durak (2 dk) → Bella Center (Otel)</strong>.</p>
+  <!-- 1. SABAH HAVALİMANI AKIŞI -->
+  <section class="section" id="ucus">
+    <div class="sec-head">
+      <div class="sec-title">✈️ Sabah 07:00 Çıkış → 11:30 CPH–SAW Uçuşu</div>
+      <div class="sec-sub">City Pass Large (48h) ~10:35'e kadar geçerli · Ulaşım 0 DKK!</div>
     </div>
 
-    <div class="card" data-id="e2" data-start="991" data-end="1100">
+    <div class="card good" data-id="u1">
       <div class="card-top">
         <div class="time-wrap">
           <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">16:25–18:15</span>
-          <span class="dur">~1 sa 50 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
+          <span class="title">07:00 → CPH Terminal 3 (En Hızlı Yol: ~15 dk!)</span>
         </div>
-        <span class="price free">0 DKK</span>
+        <span class="pill p-green">0 DKK</span>
       </div>
-      <div class="title">2. 🧳 Otelde Rahat Dinlenme, Duş &amp; Valiz/Blender Paketleme</div>
-      <p class="desc">Yarın sabah <strong>07:00</strong> çıkacağınız için valizi şimdi stressiz bitirin:</p>
       <ul class="ilist">
-        <li><strong>Proshop Blender + 20 kg ağırlık kontrolü!</strong></li>
-        <li><strong>Peynirler:</strong> Yumuşak/küflü peynirler (<em>Danablu</em> vb.) mutlaka <strong>uçak altı valize</strong>; sert/vakumlu peynirler (<em>Danbo / Vesterhavsost / Parmigiano</em>) iki çantada da serbest.</li>
-        <li><strong>Tax-Free fişleri + pasaport</strong> el altında dursun (yarın bagaj tesliminden ÖNCE damgalatılacak!).</li>
-        <li>Dans kıyafetlerini giy, <strong>tango ayakkabılarını</strong> çantaya koy.</li>
-      </ul>
-    </div>
-
-    <div class="card food" data-id="e3" data-start="1101" data-end="1185">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">18:15–19:45</span>
-          <span class="dur">1,5 saat</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
-        </div>
-        <span class="price food-p">95–180 DKK</span>
-      </div>
-      <div class="title">3. 🍽️ Veda Akşam Yemeği (Nørrebro · 5C Otobüsü!)</div>
-      <p class="desc"><strong>18:15</strong> otelden çık → <strong>M1 (Vanløse) → Nørreport St.</strong> → <strong>5C otobüsü</strong> (<em>Husum Torv / Herlev Hospital</em> yönü, 4–5 dk) → <strong>Elmegade / Kapelvej</strong> durağında in:<br>
-      • <strong>🍜 Ramen to Bíiru</strong> (<em>Griffenfeldsgade 28</em>): Sıcak Japon ramen &amp; craft bira (~135–165 DKK, rezervasyonsuz en kolay!).<br>
-      • <strong>🍷 Gaarden &amp; Gaden</strong> (<em>Nørrebrogade 88</em>): Şık mahalle bistrosu &amp; şarap barı (walk-in masa/bar).<br>
-      • <strong>🍗 Poulette</strong> (<em>Møllegade 1</em>): Hızlı &amp; efsane çıtır tavuk sandviç (~95–115 DKK).</p>
-      <div class="actions">
-        <a class="btn btn-food" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Ramen+to+Biiru+Griffenfeldsgade+28+Copenhagen&travelmode=transit">🍜 Ramen to Bíiru</a>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Gaarden+og+Gaden+Norrebrogade+88+Copenhagen&travelmode=transit">🍷 Gaarden &amp; Gaden</a>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Poulette+Mollegade+1+Copenhagen&travelmode=transit">🍗 Poulette</a>
-      </div>
-    </div>
-
-    <div class="card highlight" id="tango" data-id="e4" data-start="1186" data-end="1375">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">20:00–22:45</span>
-          <span class="dur">2 sa 45 dk</span>
-          <span class="live-badge is-now">ŞU AN</span>
-          <span class="live-badge is-next">SIRADAKİ</span>
-        </div>
-        <span class="price pink-p">100 DKK NAKİT</span>
-      </div>
-      <div class="title">4. 💃 Final Gecesi: Julemilonga (Dansekapellet)</div>
-      <p class="desc"><strong>Kuppelsalen i Dansekapellet (Bispebjerg Torv 1).</strong> <em>(Soyunma odası <code>Omklædning</code> bodrum katta — normal bot/montla gidip orada değiştirin!)</em><br>
-      • <strong>Yemekten gidiş (`19:35` çık · ~18 dk):</strong> Tagensvej'deki <strong>Nørre Campus / Jagtvej</strong> durağına 7–8 dk yürüyüp <strong>6A otobüsüne</strong> (<em>Buddinge St.</em> yönü) binin → doğrudan <strong>Bispebjerg Torv</strong> kapısında inin! <em>(Direkt otelden gidecekseniz M1 → Nørreport → 6A tek otobüs!)</em><br>
-      • <strong>Giriş:</strong> <strong>100 DKK/kişi nakit (200 DKK)</strong> — <strong>sınırsız sıcak gløgg &amp; æbleskiver</strong> dahil! 🥂<br>
-      • <strong>Dönüş (`22:45`):</strong> Kapı önünden <strong>6A (Nørreport / Rødovrehallen yönü)</strong> → <strong>Nørreport St.</strong> → <strong>M1 (Vestamager)</strong> → <strong>Bella Center</strong> (~23:25 otel).</p>
-      <div class="actions">
-        <a class="btn btn-pink" href="https://www.google.com/maps/dir/?api=1&origin=Sankt+Hans+Torv+Copenhagen&destination=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&travelmode=transit">🚌 Yemek → Tango</a>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Dansekapellet+Bispebjerg+Torv+1+Copenhagen&destination=ibis+Styles+Copenhagen+Orestad&travelmode=transit">🏨 Tango → Otel</a>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- CUMARTESİ SABAHI -->
-  <section class="section" id="cumartesi">
-    <div class="sec-head h-blue">
-      <div class="sec-title">✈️ 5 Aralık Cumartesi — Eve Dönüş (11:30 Uçuşu)</div>
-      <div class="sec-sub">Ulaşım 0 DKK (City Pass Large 48h ~10:35'e kadar geçerli!)</div>
-    </div>
-
-    <div class="card blue" data-id="e5" data-start="420" data-end="540">
-      <div class="card-top">
-        <div class="time-wrap">
-          <input type="checkbox" class="chk" aria-label="Tamamlandı">
-          <span class="time">07:00–07:45</span>
-          <span class="dur">45 dk</span>
-        </div>
-        <span class="price free">0 DKK</span>
-      </div>
-      <div class="title">5. ✈️ Otel → CPH Terminal 3 → Tax-Free → Duty-Free</div>
-      <ul class="ilist">
-        <li><strong>07:00 otel çıkışı:</strong> <strong>Bella Center M1</strong> (<em>Vanløse</em> yönü) → <strong>Christianshavn</strong> → <strong>M2 (Lufthavnen yönü)</strong> → son durak <strong>CPH Terminal 3</strong> (~07:45). <em>(Alternatif: M1 1 durak Ørestad St. → DSB trenle 1 durak / 6 dk direkt CPH Lufthavn — valizle çok daha hızlı!)</em></li>
-        <li><strong>Tax-Free damgası (ÖNEMLİ):</strong> 300+ DKK mağazalardan aldığın Tax-Free formlarını <strong>bagaj tesliminden (check-in) ÖNCE</strong> gümrük/Global Blue masasında damgalat!</li>
-        <li><strong>Duty-Free (0 kg valiz):</strong> <strong>Hendrick's Gin 1L (349 DKK</strong>, %40 kârlı; 2 yetişkin = toplam 2L hak).</li>
+        <li><strong>Valizle en hızlısı:</strong> <code>Bella Center</code> <strong>M1 (Vestamager, 1 durak)</strong> → <code>Ørestad St.</code> → <strong>DSB tren (Københavns Lufthavn / Malmö yönü, 1 durak / 6 dk!)</strong> → direkt <strong>CPH Terminal 3</strong>! <em>(Alternatif: M1 Vanløse → Christianshavn → M2 Lufthavnen ~35 dk.)</em></li>
+        <li><strong>⚠️ Bagaj teslimden ÖNCE:</strong> 300+ DKK mağaza <strong>Tax-Free formlarını</strong> gümrük/Global Blue masasında damgalat!</li>
+        <li><strong>Kayıtlı valiz (`20 kg`):</strong> Proshop blender + yumuşak/küflü peynirler (<em>Danablu</em>) kayıtlı valizde olsun.</li>
+        <li><strong>CPH Tax Free (`Heinemann`):</strong> Direkt uçuş olduğu için alınan mühürlü şişeler elinizde uçağa biner (<strong>0 kg bagaj!</strong>).</li>
       </ul>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Copenhagen+Orestad&destination=Copenhagen+Airport+Terminal+3&travelmode=transit">✈️ Havalimanı Canlı Rota</a>
@@ -376,9 +285,213 @@
     </div>
   </section>
 
+  <!-- 2. YÜKSEK ALKOL: PORTAKAL LİKÖRÜ + SPICED ROM -->
+  <section class="section" id="yuksek">
+    <div class="sec-head h-amber">
+      <div class="sec-title">🍊 Portakal Likörü &amp; 🏴‍☠️ Spiced Rom (&gt;%22 · 2L Hak)</div>
+      <div class="sec-sub">İdeal kombin: 1L Portakal Likörü + 1L Spiced Rom (Almanya süpermarket/DF kıyası)</div>
+    </div>
+
+    <div class="card amber" data-id="y1">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">⭐ Cointreau Triple Sec (40% · 1L)</span>
+        </div>
+        <span class="pill p-green">Almanya'ya Eşit</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>219 DKK (~29,4 €)</strong><br>~1.620 TL</div>
+        <div class="pb-col"><span>Almanya Market</span><strong>25,4–28 €</strong><br>~1.400–1.550 TL</div>
+        <div class="pb-col"><span>TR Tekel (1L)</span><strong>~2.350 TL</strong><br>%31 kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> Kristal berraklığında tatlı + acı portakal kabuğu dengesi; asla yapay şekerli değil. Buzlu sek içimde de Margarita / Cosmopolitan / Sidecar kokteyllerinde de dünya standardı #1. <em>(0,5L istersen 125 DKK.)</em></p>
+    </div>
+
+    <div class="card" data-id="y2">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">Grand Marnier Cordon Rouge (40% · 1L)</span>
+        </div>
+        <span class="pill p-amber">Konyak Bazlı</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>279 DKK (~37,4 €)</strong><br>~2.065 TL</div>
+        <div class="pb-col"><span>Almanya Market</span><strong>30–35 €</strong><br>~1.660–1.935 TL</div>
+        <div class="pb-col"><span>TR Tekel (1L)</span><strong>~3.200+ TL</strong><br>%35+ kâr</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> Cointreau'dan farklı olarak <strong>Fransız konyak</strong> bazlıdır; meşe, vanilya ve karamelize acı portakal notalarıyla daha sıcak ve gövdeli. Yemek sonrası sek yudumlamak için müthiş.</p>
+    </div>
+
+    <div class="card amber" data-id="y3">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">🏆 The Kraken Black Spiced Rum (40% · 1L)</span>
+        </div>
+        <span class="pill p-green">Karakter #1</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>239 DKK (~32 €)</strong><br>~1.770 TL</div>
+        <div class="pb-col"><span>Almanya DF/Mkt</span><strong>29–30 €</strong><br>~1.650 TL</div>
+        <div class="pb-col"><span>TR Tekel (1L eşd.)</span><strong>~3.300+ TL</strong><br>%45+ kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> Koyu siyah renkli, 13 gizli baharatlı Karayip romu — <strong>tarçın, karanfil, vanilya, pekmez ve kahve</strong> derinliğiyle açık ara en karakterli spiced rom. Buzla sek de zencefilli gazozla (Dark &amp; Stormy) da efsane! <em>(Bardaklı hediye kutusu 279 DKK.)</em></p>
+    </div>
+
+    <div class="card good" data-id="y4">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">🔥 Captain Morgan Black Spiced (40% · 1L)</span>
+        </div>
+        <span class="pill p-green">DE'den 5 € Ucuz!</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH İndirim!</span><strong>189 DKK (~25,3 €)</strong><br>~1.400 TL</div>
+        <div class="pb-col"><span>Almanya DF</span><strong>29,99 €</strong><br>~1.657 TL</div>
+        <div class="pb-col"><span>TR Tekel</span><strong>TR'de nadir</strong><br>~2.800+ TL eşd.</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> Normali 239 DKK, şu an indirimde! Yanık meşe fıçı, koyu karamel, karanfil ve ebegümeci-vanilya notaları. Klasik Spiced Gold'dan daha tok, %40 alkollü ve daha az şekerli.</p>
+    </div>
+
+    <div class="card" data-id="y5">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">Captain Morgan Spiced Gold (35% · 1L)</span>
+        </div>
+        <span class="pill p-green">Dünya Tabanı</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>129 DKK (~17,3 €)</strong><br>~955 TL</div>
+        <div class="pb-col"><span>Almanya DF/Mkt</span><strong>15–17 €</strong><br>~830–940 TL</div>
+        <div class="pb-col"><span>TR Tekel (1L)</span><strong>~2.100 TL</strong><br>%55 kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> En yumuşak, hafif, tatlı vanilya &amp; hafif baharatlı günlük klasik. Sekten çok kola + lime veya kokteyl için süper F/P.</p>
+    </div>
+
+    <div class="card">
+      <div class="title">⚡ Diğer Dünya Tabanı Fırsatlar &amp; ❌ Tuzaklar</div>
+      <p class="desc" style="margin-top:4px;"><strong>✅ Dünya fiyatında alternatifler (CPH):</strong> <strong>Absolut Blue 1L</strong> (99 DKK / 13,3 €) · <strong>Jack Daniel's 1L</strong> (179 DKK / 24 €) · <strong>Jägermeister 2×1L</strong> (269 DKK / 18 €/L) · <strong>Chivas 12 1L</strong> (239 DKK / 32 €) · <strong>SAW inişinde: Yeni Rakı 1L</strong> (~19,5 € = 1.080 TL).<br>
+      <strong>❌ CPH'de ALMA (Almanya'dan %30–50 pahalı!):</strong> Lagavulin 16 (699 DKK = 94 € vs DE 57–75 €), Chivas 18, JW Blue Label.</p>
+    </div>
+  </section>
+
+  <!-- 3. ŞARAP & DÜŞÜK ALKOL (AYRI 4 LİTRE HAK!) -->
+  <section class="section" id="sarap">
+    <div class="sec-head h-wine">
+      <div class="sec-title">🍷 Meyve Tatlılıklı Şaraplar &amp; ≤%22 (AYRI 4L Hak!)</div>
+      <div class="sec-sub">Yüksek alkol (Cointreau + Rom) kotasını HİÇ YEMEZ · Şeker değil doğal meyve tatlılığı!</div>
+    </div>
+
+    <div class="card wine" data-id="w1">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">🏆 Beyaz #1: Dr. Loosen Riesling Kabinett "Blue Slate" (0,75L)</span>
+        </div>
+        <span class="pill p-green">Tam İstediğin Stil!</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>109 DKK (~14,6 €)</strong><br>~807 TL</div>
+        <div class="pb-col"><span>Almanya Raf</span><strong>13–15 €</strong><br>~720–830 TL</div>
+        <div class="pb-col"><span>TR Butik</span><strong>2.200–3.000 TL</strong><br>%65+ kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter (Mosel · Almanya):</strong> Tam tarif ettiğin profil! Olgun <strong>beyaz şeftali, kayısı ve yeşil elma</strong> meyve tatlılığı + Mosel'in jilet gibi ferah asiditesi birbirini mükemmel dengeler — <strong>asla şeker şurubu gibi baymaz</strong>, çok zarif ve soğuk içimde nefis!<br>
+      <em>Ekonomik dev alternatif:</em> Aynı üreticinin yarı-sek <strong>Dr. L Riesling Mosel Semi-Dry 3L Kutu</strong> = <strong>239 DKK</strong> (1.770 TL → şişe başı sadece 442 TL; açılınca buzdolabında 4–6 hafta bozulmaz!).</p>
+    </div>
+
+    <div class="card wine" data-id="w2">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">🏆 Kırmızı #1: Tommasi Ripasso della Valpolicella (0,75L)</span>
+        </div>
+        <span class="pill p-green">Kadife Meyveli</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>139 DKK (~18,6 €)</strong><br>~1.030 TL</div>
+        <div class="pb-col"><span>Almanya Raf</span><strong>16–19 €</strong><br>~885–1.050 TL</div>
+        <div class="pb-col"><span>TR Butik</span><strong>2.500–3.200 TL</strong><br>%60+ kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter (Veneto · İtalya):</strong> <em>Amarone</em>'nin yarı kurutulmuş üzüm posaları üzerinde ikinci fermantasyon! İlave şeker olmadan yoğun <strong>olgun kiraz, böğürtlen, kuru erik tatlılığı</strong> ve kadifemsi, sıfır buruklukta içim. <em>(Aynı rafta İtalyan <strong>Posidone Primitivo</strong> da yine yumuşak &amp; doğal siyah meyveli harika alternatif.)</em></p>
+    </div>
+
+    <div class="card good" data-id="w3">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">⭐ Bonus ≤%22: Baileys 1L (17%) &amp; Aperol 1L (11%)</span>
+        </div>
+        <span class="pill p-green">Dünya Rekoru!</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>Baileys 99 DKK</strong><br>Aperol 129 DKK</div>
+        <div class="pb-col"><span>Almanya Normal</span><strong>13–20 €</strong><br>SAW 20–25 €!</div>
+        <div class="pb-col"><span>TR Tekel (1L)</span><strong>~1.680 / 2.010 TL</strong><br>%52–56 kâr!</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> 2 şişe şarap (1,5L) alsan bile 4L hakkından hâlâ 2,5L yer kalır! <strong>Baileys 1L = 735 TL</strong> (SAW'ın neredeyse yarısı!) · <strong>Aperol Spritz Set (1L Aperol + 0,75L Prosecco) = 195 DKK</strong> (~1.445 TL).</p>
+    </div>
+  </section>
+
+  <!-- 4. DANİMARKA ÇİKOLATASI -->
+  <section class="section" id="cikolata">
+    <div class="sec-head h-choco">
+      <div class="sec-title">🍫 Danimarka Çikolatası (CPH vs Dünya Gerçeği)</div>
+      <div class="sec-sub">Havalimanında hangisi gerçekten makul, hangisi turist tuzağı?</div>
+    </div>
+
+    <div class="card choco" data-id="c1">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">🏆 Summerbird Organic (Danimarka'nın #1 Artizan Çikolatası)</span>
+        </div>
+        <span class="pill p-green">Makul &amp; Özel</span>
+      </div>
+      <div class="price-bar">
+        <div class="pb-col cph"><span>CPH Tax Free</span><strong>68 DKK (100g)</strong><br>258 DKK (18'li 210g)</div>
+        <div class="pb-col"><span>DE / DK Şehir</span><strong>~6,5–10,5 €</strong><br>Şehirle birebir aynı!</div>
+        <div class="pb-col"><span>TR / Market</span><strong>Süpermarkette yok</strong><br>Prestijli hediye</div>
+      </div>
+      <p class="desc"><strong>Karakter:</strong> %100 organik, Valrhona kalitesinde el yapımı Danimarka gurme çikolatası &amp; badem ezmesi (<em>Coffee Lovers 100g = 68 DKK ≈ 505 TL</em>; <em>Organic Collection 18'li kutu = 258 DKK ≈ 1.910 TL</em>). Bilka'da bulunmaz, havalimanı fiyatı şehirle aynı!</p>
+    </div>
+
+    <div class="card choco" data-id="c2">
+      <div class="card-top">
+        <div class="time-wrap">
+          <input type="checkbox" class="chk" aria-label="Tamamlandı">
+          <span class="title">Anthon Berg — Sadece Doğru Paketleri Al!</span>
+        </div>
+        <span class="pill p-amber">Pakete Dikkat</span>
+      </div>
+      <ul class="ilist">
+        <li><strong>✅ Makul olanlar (Almanya/DF fiyatında):</strong> <strong>Marzipan Bar med Cognac (280g ~99 DKK ≈ 735 TL)</strong> ve <strong>Chocolate Coffee Liqueurs 26'lı dev kutu (400g · 155 DKK ≈ 1.147 TL · ~20,8 €)</strong>.</li>
+        <li><strong>❌ CPH'de pahalı olanlar (Alma!):</strong> <em>Anthon Berg Cocktails 250g</em> (~165 DKK, kg fiyatı çok şişkin) ve <strong><em>Lakrids by Bülow 175g (~185 DKK = 24,8 €)</em></strong> — çünkü Almanya ve Kopenhag şehir içinde 295g büyük boyu bile 10,5–16 € / 145–165 DKK! <em>(Lakrids'i ancak 295g büyük boy ≤145 DKK görürsen al.)</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ANLIK ÇEVİRİCİ -->
+  <div class="calc-box">
+    <div class="calc-title">🧮 CPH / SAW Hızlı Çevirici (1 DKK = 7,40 · 1 EUR = 55,25)</div>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label for="inDkk">CPH Fiyatı (DKK)</label>
+        <input type="number" id="inDkk" inputmode="decimal" placeholder="ör. 219">
+      </div>
+      <div class="calc-field">
+        <label for="inEur">veya SAW Fiyatı (EUR)</label>
+        <input type="number" id="inEur" inputmode="decimal" placeholder="ör. 25">
+      </div>
+    </div>
+    <div class="calc-out" id="calcOut">DKK veya EUR yaz → anında TL ve EUR karşılığını gör.</div>
+  </div>
+
   <div class="footer-links">
     <a class="btn" href="tel:+4582302402">📞 Otel (+45 82 30 24 02)</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ibis+Styles+Copenhagen+Orestad">📍 Otel Harita</a>
     <a class="btn" href="../c-73m4k8w/">🪪 Cüzdan Listesi</a>
   </div>
 
@@ -387,7 +500,7 @@
 <script>
 (function(){
   try {
-    var key = 'dk_fri_evening_dec4_v1';
+    var key = 'dk_sat_cph_dec5_v1';
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-id]'));
 
@@ -395,57 +508,18 @@
       var total = cards.length, done = 0;
       cards.forEach(function(c){ if (c.querySelector('.chk').checked) done++; });
       var txt = document.getElementById('progTxt');
-      var fill = document.getElementById('progFill');
       if (txt) txt.textContent = done + '/' + total;
-      if (fill) fill.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
     }
 
-    function updateClockAndActive(){
+    function updateClock(){
       var now = new Date();
-      var timeStr = now.toLocaleTimeString('tr-TR', {
+      var s = now.toLocaleTimeString('tr-TR', {
         timeZone: 'Europe/Copenhagen',
         hour: '2-digit',
         minute: '2-digit'
       });
       var el = document.getElementById('cphClock');
-      if (el) el.textContent = 'Kopenhag: ' + timeStr;
-
-      var parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Copenhagen',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-      }).formatToParts(now);
-      var map = {};
-      parts.forEach(function(p){ map[p.type] = p.value; });
-      var dateStr = map.year + '-' + map.month + '-' + map.day;
-      var mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
-
-      cards.forEach(function(c){ c.classList.remove('now', 'next'); });
-      if (dateStr === '2026-12-04') {
-        var foundNow = false;
-        cards.slice(0, 4).forEach(function(c){
-          var s = parseInt(c.getAttribute('data-start'), 10);
-          var e = parseInt(c.getAttribute('data-end'), 10);
-          if (!c.classList.contains('done') && mins >= s && mins <= e) {
-            c.classList.add('now');
-            foundNow = true;
-          }
-        });
-        if (!foundNow) {
-          for (var i = 0; i < 4; i++) {
-            var c = cards[i];
-            var e = parseInt(c.getAttribute('data-end'), 10);
-            if (!c.classList.contains('done') && mins < e) {
-              c.classList.add('next');
-              break;
-            }
-          }
-        }
-      }
+      if (el) el.textContent = 'Kopenhag: ' + s;
     }
 
     cards.forEach(function(card){
@@ -458,13 +532,34 @@
         card.classList.toggle('done', cb.checked);
         localStorage.setItem(key, JSON.stringify(saved));
         updateProg();
-        updateClockAndActive();
       });
     });
 
     updateProg();
-    updateClockAndActive();
-    setInterval(updateClockAndActive, 30000);
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    var inDkk = document.getElementById('inDkk');
+    var inEur = document.getElementById('inEur');
+    var calcOut = document.getElementById('calcOut');
+    function fmt(n){ return Math.round(n).toLocaleString('tr-TR'); }
+    function updDkk(){
+      var d = parseFloat(inDkk.value);
+      if (!d || d <= 0) { calcOut.textContent = 'DKK veya EUR yaz → anında TL ve EUR karşılığını gör.'; return; }
+      inEur.value = '';
+      var eur = (d / 7.46).toFixed(1).replace('.', ',');
+      calcOut.innerHTML = '<strong>' + d + ' DKK</strong> = <strong>~' + fmt(d * 7.4) + ' TL</strong> &nbsp;|&nbsp; <strong>~' + eur + ' €</strong>';
+    }
+    function updEur(){
+      var e = parseFloat(inEur.value);
+      if (!e || e <= 0) { calcOut.textContent = 'DKK veya EUR yaz → anında TL ve EUR karşılığını gör.'; return; }
+      inDkk.value = '';
+      calcOut.innerHTML = '<strong>' + e + ' €</strong> = <strong>~' + fmt(e * 55.25) + ' TL</strong> &nbsp;|&nbsp; <strong>~' + Math.round(e * 7.46) + ' DKK</strong>';
+    }
+    if (inDkk && inEur) {
+      inDkk.addEventListener('input', updDkk);
+      inEur.addEventListener('input', updEur);
+    }
   } catch(e) {}
 })();
 </script>
